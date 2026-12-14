@@ -16,8 +16,10 @@
     "audit:content": "tsx scripts/audit-content.ts",
     "audit:links": "tsx scripts/check-external-links.ts",
     "audit": "tsx scripts/audit-content.ts && tsx scripts/generate-catalog.ts --check",
+    "lab": "tsx scripts/run-lab.ts",
+    "test:labs": "tsx scripts/run-lab.ts --all",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run audit && npm test && npm run build",
+    "check": "npm run typecheck && npm run audit && npm test && npm run test:labs && npm run build",
     "deploy": "gh workflow run deploy.yml --ref master"
   },
   "repository": {

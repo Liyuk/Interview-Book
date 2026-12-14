@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # FDE 现场排障：全链路故障定位与止血实战
 
+<LabStatusBar slug="live-debugging" :runnable="false" />
+
 在全栈工程与 FDE（Forward Deployed Engineer，前线部署工程师）面试中，越来越常出现**“给定真实线上故障现场 + 有限日志，15 分钟内完成定位、止血与长期防线设计”**的实战排障题（Live Debugging）。
 
 下面精选 3 个高频高信号的生产事故案例。建议先只看**故障现象与上下文**，口头或纸面推演你的排查命令与假设验证顺序，再展开对照完整方案。

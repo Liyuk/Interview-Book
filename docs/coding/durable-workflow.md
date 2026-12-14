@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # 全栈/分布式机试：持久化工作流引擎与 Saga 补偿状态机
 
+<LabStatusBar slug="durable-workflow" />
+
 ## 机试题目背景（限时 45 分钟）
 
 在现代全栈、支付对账与 Agent 长任务编排面试中，越来越多团队开始考察 **Durable Execution（持久化执行，代表架构如 Temporal / Cloudflare Workflows / Restate）**：一个跨越多个外部服务的长流程（如「扣款 -> 锁库存 -> 发运单」或「多步 AI 工具执行」），随时可能因为 Worker 进程重启（`SIGKILL`）、容器漂移或下游临时超时而中断。

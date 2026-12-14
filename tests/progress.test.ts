@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   PROGRESS_STORAGE_KEY,
+  PROGRESS_UPDATED_EVENT,
   computeCategoryStats,
   computeStats,
   cycleStatus,
@@ -8,6 +9,7 @@ import {
   parseProgressImport,
   saveProgress,
   serializeProgress,
+  subscribeProgress,
   type CatalogItemLike,
   type ProgressMap,
 } from '../docs/.vitepress/theme/utils/progress';
@@ -52,6 +54,7 @@ afterEach(() => {
 
 function installMockStorage(): Map<string, string> {
   const store = new Map<string, string>();
+  const target = new EventTarget();
   const mockStorage: Storage = {
     get length() {
       return store.size;
@@ -74,7 +77,12 @@ function installMockStorage(): Map<string, string> {
   };
 
   Object.defineProperty(globalThis, 'window', {
-    value: { localStorage: mockStorage },
+    value: {
+      localStorage: mockStorage,
+      addEventListener: target.addEventListener.bind(target),
+      removeEventListener: target.removeEventListener.bind(target),
+      dispatchEvent: target.dispatchEvent.bind(target),
+    },
     configurable: true,
     writable: true,
   });
@@ -172,15 +180,22 @@ describe('serializeProgress & parseProgressImport', () => {
   });
 });
 
-describe('SSR safety and storage persistence', () => {
+describe('SSR safety, storage persistence, and event synchronization', () => {
   it('is SSR-safe when window is undefined', () => {
     Reflect.deleteProperty(globalThis, 'window');
     expect(loadProgress()).toEqual({});
     expect(() => saveProgress({ 'basic-1': 'mastered' })).not.toThrow();
+    const unsub = subscribeProgress(() => {});
+    expect(() => unsub()).not.toThrow();
   });
 
-  it('saves, loads, and sanitizes progress via window.localStorage', () => {
+  it('saves, loads, sanitizes progress, and notifies subscribers via PROGRESS_UPDATED_EVENT', () => {
     const store = installMockStorage();
+    const snapshots: ProgressMap[] = [];
+    const unsubscribe = subscribeProgress((next) => {
+      snapshots.push(next);
+    });
+
     saveProgress({
       'basic-1': 'mastered',
       'basic-2': 'reviewing',
@@ -191,6 +206,11 @@ describe('SSR safety and storage persistence', () => {
       'basic-1': 'mastered',
       'basic-2': 'reviewing',
     });
+    expect(snapshots).toEqual([{ 'basic-1': 'mastered', 'basic-2': 'reviewing' }]);
+
+    unsubscribe();
+    window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT));
+    expect(snapshots).toHaveLength(1);
 
     store.set(PROGRESS_STORAGE_KEY, '{corrupt');
     expect(loadProgress()).toEqual({});

@@ -187,7 +187,7 @@ export default defineConfig({
           { text: '实战机试', link: '/coding/' },
           { text: '系统设计', link: '/system-design/' },
           { text: 'FDE 交付', link: '/guide/fde' },
-          { text: 'Interview Compass', link: 'https://liyuk.github.io/interview-compass/' },
+          { text: 'Compass', link: 'https://liyuk.github.io/interview-compass/' },
         ],
         socialLinks: [
           {
@@ -243,9 +243,9 @@ export default defineConfig({
           { text: 'Guide', link: '/en/guide/' },
           { text: 'Roadmap', link: '/en/guide/roadmap' },
           { text: 'Study Hub', link: '/en/practice/' },
-          { text: 'Coding Labs', link: '/coding/' },
+          { text: 'Labs', link: '/coding/' },
           { text: 'System Design', link: '/system-design/' },
-          { text: 'Interview Compass', link: 'https://liyuk.github.io/interview-compass/en/' },
+          { text: 'Compass', link: 'https://liyuk.github.io/interview-compass/en/' },
         ],
         sidebar: {
           '/en/': [
@@ -260,14 +260,20 @@ export default defineConfig({
               ],
             },
             {
-              text: 'Core Tracks (ZH Deep Dives)',
+              text: 'All 6 MECE Domains (ZH Deep Dives)',
               collapsed: false,
               items: [
-                { text: 'Backend, API & Data', link: '/guide/backend-data' },
-                { text: 'AI Systems & Agents', link: '/guide/ai-systems' },
-                { text: 'Forward Deployed (FDE)', link: '/guide/fde' },
-                { text: 'Coding & Debug Labs', link: '/coding/' },
-                { text: 'End-to-End System Design', link: '/system-design/' },
+                { text: '1. Web & JS Basics', link: '/guide/basic' },
+                { text: '1. JS, TS & Browser Internals', link: '/guide/advanced' },
+                { text: '1. Modern Frameworks & Runtimes', link: '/guide/framework' },
+                { text: '2. Backend, API & Data', link: '/guide/backend-data' },
+                { text: '2. End-to-End Architecture', link: '/guide/architecture' },
+                { text: '3. Engineering, Cloud & Obs', link: '/guide/engineering' },
+                { text: '4. AI Systems & Agents', link: '/guide/ai-systems' },
+                { text: '5. Forward Deployed (FDE)', link: '/guide/fde' },
+                { text: '6. Coding & Debug Labs (9)', link: '/coding/' },
+                { text: '6. End-to-End System Design (10)', link: '/system-design/' },
+                { text: '6. CS Foundations', link: '/guide/foundation' },
               ],
             },
           ],

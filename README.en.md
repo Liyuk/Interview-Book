@@ -6,7 +6,7 @@
 [![Deploy](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml)
 [![Link Check](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3eaf7c.svg)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6.svg)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178c6.svg)](https://www.typescriptlang.org/)
 [![VitePress 1.6](https://img.shields.io/badge/VitePress-1.6-646cff.svg)](https://vitepress.dev/)
 
 > Open-source engineering knowledge base, runnable TypeScript labs, end-to-end system designs, and interactive Study Hub for **Full-Stack, AI Systems, and Forward Deployed Engineers (FDE)**.
@@ -19,11 +19,11 @@
 
 [![Interview Book English Portal](.github/assets/home-en.png)](https://liyuk.github.io/Interview-Book/en/)
 
-*English documentation portal with the MECE 6-domain curriculum, hands-on labs, and Interview Compass boundary.*
+*English documentation portal with role quick-starts, MECE 6-domain curriculum, hands-on labs, and Interview Compass boundary.*
 
 [![Interactive Study Hub](.github/assets/study-hub-en.png)](https://liyuk.github.io/Interview-Book/en/practice/)
 
-*Interactive Study Hub: filter 316 indexed topics by domain/difficulty/status, jump to exact `#section` anchors, and back up progress via JSON.*
+*Interactive Study Hub: 6-Domain Mastery Strip, Role Tracks, 🎯 Active Recall Drill, URL query state sync, and direct `#section` anchors.*
 
 ---
 
@@ -31,12 +31,12 @@
 
 Built to replace fragmented search noise with durable computer science fundamentals and modern production rigor:
 
-- **316 Indexed Topics Across 6 MECE Domains**: Mutually exclusive, collectively exhaustive coverage spanning Modern Web, Backend & Data, Cloud & Observability, AI Systems & Agents, Forward Deployed Engineering (FDE), and CS Foundations.
-- **45+ Collapsible `<AnswerReveal>` Trade-Off Cards**: Every core chapter section embeds compact decision matrices, SQL/architecture patterns, and production pitfalls—keeping chapters self-contained without cluttering the topic index.
-- **9 Runnable TypeScript Coding & FDE Labs**: Strict TypeScript implementations with edge-case tests covering Hybrid RAG + Eval, Durable Workflows + Saga compensation, MCP Tool Registry & Sandbox Guard, Idempotent Webhooks, Tool-Calling Agent Loops, and FDE Live Debugging.
+- **316 Indexed Topics × 6 MECE Domains × Role Tracks**: Mutually exclusive, collectively exhaustive curriculum with live per-domain mastery progress bars and 1-click role tracks (**Full-Stack**, **AI Systems**, **FDE**, **High-Leverage Sprint**).
+- **45+ Collapsible `<AnswerReveal>` Trade-Off Cards + In-Chapter Checklists**: Every core chapter section embeds compact decision matrices and pitfalls, plus an expandable inline checklist synced across tabs.
+- **8 CLI-Runnable TypeScript Coding Labs + Live Debugging Playbook**: All 8 TypeScript labs bundle zero-network `node:assert/strict` tests extracted and executed directly from Markdown via `npm run lab -- <slug>` and `npm run test:labs`.
 - **10 End-to-End System Designs**: Full `Client -> API/Auth -> Storage/Queue -> AI/Integration -> Observability` architecture playbooks, including Coding Agent Harness and Local-First Sync Engine.
-- **Study Hub `#section` Deep-Linking & Local JSON Backup**: Vue 3 + TypeScript progress tracker stored purely in browser `localStorage` with direct `#section` anchor routing and portable JSON export/import.
-- **Strict TypeScript + Content/Link Audits + Vitest Gates**: Deterministic catalog generation (`generate:catalog`), Markdown & link auditing CLIs (`audit:content` / `audit:links`), Vitest contract tests, and GitHub Actions CI/CD.
+- **Active Recall Drill + `#section` Deep-Linking + JSON Backup**: Randomized priority drill (**Reviewing** → **Unstarted**), URL-synced filters, and purely local `localStorage` persistence with JSON export/import.
+- **Strict TypeScript + Audits + Vitest + Executable Docs CI**: Deterministic catalog generation (`generate:catalog`), Markdown/link audits (`audit:content` / `audit:links`), Vitest contract tests, and CI verification of every runnable Markdown lab.
 
 ---
 
@@ -49,7 +49,7 @@ Built to replace fragmented search noise with durable computer science fundament
 | **3. Engineering, Cloud & Reliability** | Vite/Monorepo, Node 24 runtime, testing pyramid, RUM/CWV, multi-stage Docker, Edge/Serverless, SLI/SLO & OpenTelemetry | [Engineering](docs/guide/engineering.md) · [Architecture](docs/guide/architecture.md) |
 | **4. AI Systems & Agents** | Streaming Agentic UI/WebRTC, Hybrid RAG & ACLs, MCP/Skills & Coding Agent Harness, Prompt Caching & sandbox security | [AI Systems & Agents](docs/guide/ai-systems.md) |
 | **5. Forward Deployed Engineering (FDE)** | Legacy integration & BYOK/ZDR air-gapped deployments, dual-layer anti-hallucination & cold-start Golden Eval, Live Debugging | [Forward Deployed Engineering](docs/guide/fde.md) |
-| **6. Coding, System Design & CS Foundations** | 9 hands-on labs, 10 end-to-end system designs, OS/Network/Algorithms/Compilers/Distributed theory, deep dives & team growth | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
+| **6. Coding, System Design & CS Foundations** | 9 practical labs (8 CLI-runnable TS + 1 live debugging playbook), 10 system designs, CS theory, deep dives & team notes | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
 
 Additional portals: [English Portal](docs/en/index.md) · [English 6-Domain Roadmap](docs/en/guide/roadmap.md) · [English Study Hub](docs/en/practice/index.md) · [Guide Overview](docs/guide/index.md) · [Deep-Dive Collection](docs/Collection/Events.md)
 
@@ -83,7 +83,7 @@ Covers Design Systems, 100k-Row Virtual Tables, Multipart Resumable Uploads, CRD
 
 | Dimension | Interview Book (This Repo) | Interview Compass |
 | --- | --- | --- |
-| **Core Purpose** | Technical principles, 9 executable coding & FDE labs, 10 end-to-end system designs, trade-off matrices & study progress tracking | Role expectations, probing intent, behavioral follow-ups, 1–4 evidence anchors, six-step attribution & level calibration |
+| **Core Purpose** | Technical principles, 9 coding & FDE labs, 10 end-to-end system designs, trade-off matrices & study progress tracking | Role expectations, probing intent, behavioral follow-ups, 1–4 evidence anchors, six-step attribution & level calibration |
 | **Solution Policy** | **Provides reference implementations, edge-case tests, and trade-off comparisons** | **Intentionally provides no canned answers**, anchoring evaluation in real project evidence and outcomes |
 
 ---
@@ -101,15 +101,18 @@ npm ci
 npm run dev
 ```
 
-Verification commands:
+Verification & executable-lab commands:
 
 ```bash
-npm run generate:catalog  # Regenerate docs/.vitepress/data/catalog.json
-npm run typecheck         # Run TypeScript strict compiler check
-npm run audit             # Run content audit and catalog sync check
-npm test                  # Run Vitest unit and contract tests
-npm run check             # Full CI gate (typecheck -> audit -> test -> build)
-npm run audit:links       # Check reachability of external URLs
+npm run lab -- --list              # List all runnable TypeScript labs extracted from docs/coding/
+npm run lab -- mcp-sandbox-guard   # Execute one lab's TypeScript implementation & assertions
+npm run test:labs                  # Run all 8 TypeScript coding labs sequentially
+npm run generate:catalog           # Regenerate docs/.vitepress/data/catalog.json
+npm run typecheck                  # Run TypeScript strict compiler check
+npm run audit                      # Run content audit and catalog sync check
+npm test                           # Run Vitest unit and contract tests
+npm run check                      # Full CI gate (typecheck -> audit -> test -> test:labs -> build)
+npm run audit:links                # Check reachability of external URLs
 ```
 
 ---

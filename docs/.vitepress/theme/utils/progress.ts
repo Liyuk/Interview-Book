@@ -3,6 +3,7 @@ export type MasteryStatus = 'unstarted' | 'reviewing' | 'mastered'
 export type ProgressMap = Record<string, MasteryStatus>
 
 export const PROGRESS_STORAGE_KEY = 'interview-book:progress:v2'
+export const PROGRESS_UPDATED_EVENT = 'interview-book:progress-updated'
 
 export interface CatalogItemLike {
   id: string
@@ -85,8 +86,43 @@ export function saveProgress(progress: ProgressMap): void {
   try {
     const sanitized = sanitizeProgressRecord(progress)
     storage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(sanitized))
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.dispatchEvent === 'function' &&
+      typeof Event === 'function'
+    ) {
+      window.dispatchEvent(new Event(PROGRESS_UPDATED_EVENT))
+    }
   } catch {
     // Ignore storage quota or privacy mode errors.
+  }
+}
+
+export function subscribeProgress(listener: (next: ProgressMap) => void): () => void {
+  if (
+    typeof window === 'undefined' ||
+    typeof window.addEventListener !== 'function' ||
+    typeof window.removeEventListener !== 'function'
+  ) {
+    return () => {}
+  }
+
+  const handleUpdated = () => {
+    listener(loadProgress())
+  }
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === PROGRESS_STORAGE_KEY) {
+      listener(loadProgress())
+    }
+  }
+
+  window.addEventListener(PROGRESS_UPDATED_EVENT, handleUpdated)
+  window.addEventListener('storage', handleStorage)
+
+  return () => {
+    window.removeEventListener(PROGRESS_UPDATED_EVENT, handleUpdated)
+    window.removeEventListener('storage', handleStorage)
   }
 }
 

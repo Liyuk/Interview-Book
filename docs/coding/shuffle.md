@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # Fisher–Yates 乱序算法
 
+<LabStatusBar slug="shuffle" />
+
 ## 题目描述
 
 实现一个泛型函数 `shuffle<T>(items: readonly T[]): T[]`，在不修改原数组的前提下，返回包含相同元素的随机排列，要求**所有 `n!` 种排列出现的概率严格相等（均为 `1 / n!`）**。

@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # 异步并发、Promise 与重试控制
 
+<LabStatusBar slug="async-and-promise" />
+
 现代前端应用大量依赖异步数据流（并发请求编排、大文件分片上传、AI 流式请求、网络抖动重试）。以下 3 道题目是当前前端面试与机试中最核心的异步编程基石。
 
 ---
@@ -270,6 +272,73 @@ export async function fetchWithRetry(
 
   throw lastError
 }
+
+// --- 自测验证（零网络Mock验证 promiseAll、并发池与重试逻辑） ---
+import assert from 'node:assert/strict'
+
+async function runSelfTests() {
+  // 1. promiseAll 保持输入顺序
+  const slowFast = await promiseAll([
+    new Promise<string>((r) => setTimeout(() => r('first'), 15)),
+    Promise.resolve('second'),
+  ])
+  assert.deepEqual(slowFast, ['first', 'second'])
+
+  const settled = await promiseAllSettled([Promise.resolve(1), Promise.reject(new Error('boom'))])
+  assert.equal(settled[0].status, 'fulfilled')
+  assert.equal(settled[1].status, 'rejected')
+
+  // 2. createPool 有界并发不超过 limit
+  const pool = createPool(2)
+  let inFlight = 0
+  let maxSeen = 0
+  const results = await Promise.all(
+    [1, 2, 3, 4].map((n) =>
+      pool.add(async () => {
+        inFlight += 1
+        maxSeen = Math.max(maxSeen, inFlight)
+        await sleepWithAbort(10)
+        inFlight -= 1
+        return n * 10
+      }),
+    ),
+  )
+  assert.equal(maxSeen <= 2, true)
+  assert.deepEqual(results, [10, 20, 30, 40])
+
+  // 3. fetchWithRetry 在 503 后指数退避重试成功，外部取消直接中止（使用 Mock fetch，无真实请求）
+  const originalFetch = globalThis.fetch
+  let attempts = 0
+  globalThis.fetch = (async () => {
+    attempts += 1
+    if (attempts === 1) {
+      return new Response('busy', { status: 503, statusText: 'Service Unavailable' })
+    }
+    return new Response('ok', { status: 200 })
+  }) as typeof fetch
+
+  try {
+    const res = await fetchWithRetry('https://example.invalid/health', {
+      retries: 2,
+      baseDelayMs: 1,
+      maxDelayMs: 5,
+    })
+    assert.equal(res.status, 200)
+    assert.equal(attempts, 2)
+
+    const externalAbort = new AbortController()
+    externalAbort.abort(new DOMException('User stopped', 'AbortError'))
+    await assert.rejects(() =>
+      fetchWithRetry('https://example.invalid/abort', { signal: externalAbort.signal }),
+    )
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+
+  console.log('[async-and-promise] All assertions passed.')
+}
+
+await runSelfTests()
 ```
 
 </AnswerReveal>

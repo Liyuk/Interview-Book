@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # 全栈/FDE 机试：幂等 Webhook 处理器与限流器
 
+<LabStatusBar slug="webhook-idempotency" />
+
 ## 机试题目背景（限时 45 分钟）
 
 在全栈与 FDE（Forward Deployed Engineer）面试中，面试官经常考察**外部集成边界的安全性、状态一致性与抗突发流量能力**。本题要求在不引入第三方库的前提下（仅使用 Node.js 内置 `node:crypto`），实现一个可落地的**入站 Webhook 处理器（Inbound Webhook Processor）**，串联以下三大核心机制：
@@ -55,6 +57,7 @@ Incoming Webhook
 <AnswerReveal title="查看 TypeScript 完整实现与边界自检">
 
 ```ts
+import assert from 'node:assert/strict'
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 
 export interface WebhookRequest {
@@ -354,6 +357,84 @@ export function signWebhookBody(rawBody: string, secret: string, timestampSec: n
     .digest('hex')
   return `t=${timestampSec},v1=${mac}`
 }
+
+async function runSelfTests() {
+  let currentNowMs = 1_700_000_000_000
+  const secret = 'whsec_test_secret_123'
+  let execCount = 0
+
+  const handle = createWebhookProcessor(
+    {
+      secretByTenant: (tenantId) => (tenantId === 't_acme' ? secret : undefined),
+      nowMs: () => currentNowMs,
+      rateLimit: { capacity: 2, refillRatePerSec: 0.5 },
+    },
+    async (payload) => {
+      execCount += 1
+      return { processed: true, execCount, payload }
+    },
+  )
+
+  const ts = Math.floor(currentNowMs / 1000)
+  const bodyA = JSON.stringify({ event: 'invoice.paid', amount: 100 })
+  const sigA = signWebhookBody(bodyA, secret, ts)
+
+  // 1. 合法签名请求正常处理
+  const okRes = await handle({
+    tenantId: 't_acme',
+    headers: { 'x-webhook-signature': sigA, 'idempotency-key': 'evt_1' },
+    rawBody: bodyA,
+  })
+  assert.equal(okRes.status, 200)
+  assert.equal(execCount, 1)
+
+  // 2. 幂等重放命中缓存，不重复执行业务 handler
+  const replayRes = await handle({
+    tenantId: 't_acme',
+    headers: { 'x-webhook-signature': sigA, 'idempotency-key': 'evt_1' },
+    rawBody: bodyA,
+  })
+  assert.equal(replayRes.status, 200)
+  assert.equal(replayRes.replayed, true)
+  assert.equal(execCount, 1)
+
+  // 3. 令牌桶配额耗尽后触发 429 且 Retry-After >= 1（先临时把 capacity 用尽：上面已消耗 2 次）
+  const bodyB = JSON.stringify({ event: 'invoice.paid', amount: 200 })
+  const rateLimitedRes = await handle({
+    tenantId: 't_acme',
+    headers: {
+      'x-webhook-signature': signWebhookBody(bodyB, secret, ts),
+      'idempotency-key': 'evt_2',
+    },
+    rawBody: bodyB,
+  })
+  assert.equal(rateLimitedRes.status, 429)
+  assert.ok(Number(rateLimitedRes.headers?.['Retry-After']) >= 1)
+
+  // 推进时间恢复令牌后验证同 Key 异 Body 返回 422 与错误签名 401
+  currentNowMs += 5000
+  const ts2 = Math.floor(currentNowMs / 1000)
+  const conflictRes = await handle({
+    tenantId: 't_acme',
+    headers: {
+      'x-webhook-signature': signWebhookBody(bodyB, secret, ts2),
+      'idempotency-key': 'evt_1',
+    },
+    rawBody: bodyB,
+  })
+  assert.equal(conflictRes.status, 422)
+
+  const badSigRes = await handle({
+    tenantId: 't_acme',
+    headers: { 'x-webhook-signature': 't=1,v1=deadbeef', 'idempotency-key': 'evt_3' },
+    rawBody: bodyB,
+  })
+  assert.equal(badSigRes.status, 401)
+
+  console.log('[webhook-idempotency] All assertions passed.')
+}
+
+await runSelfTests()
 ```
 
 ### 边界自检清单（Interview Edge-Case Checklist）

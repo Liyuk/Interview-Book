@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # AI 工程机试：可中断 Tool-Calling Agent 循环
 
+<LabStatusBar slug="agent-tool-loop" />
+
 ## 机试题目背景（限时 45 分钟）
 
 在现代 AI 应用与 FDE 工程面试中，仅仅写出 `while (true)` 调用模型并执行工具已经远远不够。生产环境中一次失控的 Agent 循环可能带来**无限重试死循环、Token 账单爆炸、未经审批执行删除/转账操作，以及用户取消后后台仍在烧钱**等严重事故。
@@ -53,6 +55,8 @@ User Prompt
 <AnswerReveal title="查看 TypeScript 实现与安全护栏清单">
 
 ```ts
+import assert from 'node:assert/strict'
+
 export type ToolSideEffect = 'read' | 'mutating'
 
 export interface ToolDefinition<TArgs = Record<string, unknown>, TResult = unknown> {
@@ -465,6 +469,107 @@ export async function runAgentLoop(
     trace,
   }
 }
+
+async function runSelfTests() {
+  const readTool: ToolDefinition<{ query: string }, string> = {
+    name: 'lookup_order',
+    description: 'Read order details',
+    sideEffect: 'read',
+    validateArgs: (raw) => {
+      if (typeof raw === 'object' && raw !== null && typeof (raw as { query?: unknown }).query === 'string') {
+        return { ok: true, value: { query: (raw as { query: string }).query } }
+      }
+      return { ok: false, error: 'query must be string' }
+    },
+    execute: async (args) => `order:${args.query}=paid`,
+  }
+
+  let deletedCount = 0
+  const deleteTool: ToolDefinition<{ id: string }, string> = {
+    name: 'delete_order',
+    description: 'Delete an order permanently',
+    sideEffect: 'mutating',
+    validateArgs: (raw) => {
+      if (typeof raw === 'object' && raw !== null && typeof (raw as { id?: unknown }).id === 'string') {
+        return { ok: true, value: { id: (raw as { id: string }).id } }
+      }
+      return { ok: false, error: 'id must be string' }
+    },
+    execute: async (args) => {
+      deletedCount += 1
+      return `deleted:${args.id}`
+    },
+  }
+
+  // 1. 只读工具放行 + 未配审批器时 mutating 默认拒绝（Fail-Closed）
+  let turn = 0
+  const failClosedRes = await runAgentLoop([{ role: 'user', content: 'Check and delete order 42' }], {
+    tools: [readTool, deleteTool],
+    model: async () => {
+      turn += 1
+      if (turn === 1) {
+        return {
+          content: '',
+          usage: { promptTokens: 10, completionTokens: 5 },
+          toolCalls: [
+            { id: 'c1', name: 'lookup_order', arguments: { query: '42' } },
+            { id: 'c2', name: 'delete_order', arguments: { id: '42' } },
+          ],
+        }
+      }
+      return { content: 'Read succeeded; deletion blocked.', usage: { promptTokens: 10, completionTokens: 5 } }
+    },
+  })
+  assert.equal(failClosedRes.stopReason, 'completed')
+  assert.equal(deletedCount, 0)
+  assert.equal(failClosedRes.trace[0].toolEvents[0].status, 'executed')
+  assert.equal(failClosedRes.trace[0].toolEvents[1].status, 'approval_denied')
+
+  // 2. 审批放行可执行 mutating 工具 + maxSteps 保护
+  let approvedTurn = 0
+  const approvedRes = await runAgentLoop([{ role: 'user', content: 'Delete 42' }], {
+    tools: [deleteTool],
+    requestApproval: async () => ({ approved: true }),
+    model: async () => {
+      approvedTurn += 1
+      if (approvedTurn === 1) {
+        return {
+          content: '',
+          usage: { promptTokens: 5, completionTokens: 5 },
+          toolCalls: [{ id: 'c3', name: 'delete_order', arguments: { id: '42' } }],
+        }
+      }
+      return { content: 'Deleted 42', usage: { promptTokens: 5, completionTokens: 5 } }
+    },
+  })
+  assert.equal(approvedRes.stopReason, 'completed')
+  assert.equal(deletedCount, 1)
+
+  // 3. AbortSignal 取消与 maxSteps 护栏
+  const ac = new AbortController()
+  ac.abort()
+  const abortedRes = await runAgentLoop([{ role: 'user', content: 'hi' }], {
+    tools: [],
+    signal: ac.signal,
+    model: async () => ({ content: 'never', usage: { promptTokens: 1, completionTokens: 1 } }),
+  })
+  assert.equal(abortedRes.stopReason, 'aborted')
+
+  const maxStepRes = await runAgentLoop([{ role: 'user', content: 'loop' }], {
+    tools: [readTool],
+    maxSteps: 1,
+    model: async () => ({
+      content: 'calling',
+      usage: { promptTokens: 1, completionTokens: 1 },
+      toolCalls: [{ id: 'c4', name: 'lookup_order', arguments: { query: '1' } }],
+    }),
+  })
+  assert.equal(maxStepRes.stopReason, 'max_steps')
+
+  console.log('[agent-tool-loop] All assertions passed.')
+}
+
+await runSelfTests()
 ```
 
 ### 安全护栏自检清单（Safety Guardrails Checklist）

@@ -8,7 +8,13 @@ section: Coding Challenges
 
 <ChapterProgress category="coding" />
 
-现代全栈、AI 与 FDE 工程面试中的编码考察，早已从单一的 API 默写转向**工程约束建模、外部集成安全性、边界条件处理、故障恢复与 Agent 护栏**。本专题收录 **9 篇实战机试与核心原理题解**（搭配 `/Collection/` 延伸手写），所有核心编码题解均提供纯 TypeScript 严格模式参考实现，并配有可折叠交互面板方便先思考、后对照。
+现代全栈、AI 与 FDE 工程面试中的编码考察，早已从单一的 API 默写转向**工程约束建模、外部集成安全性、边界条件处理、故障恢复与 Agent 护栏**。本专题收录 **9 篇实战机试与核心原理题解**（搭配 `/Collection/` 延伸手写），所有 8 个代码机试均提供纯 TypeScript 严格模式参考实现与自测断言，支持先折叠思考，也可直接在本地一键运行验证：
+
+```bash
+npm run lab -- --list              # 查看全部可运行机试清单
+npm run lab -- mcp-sandbox-guard   # 运行指定机试的 TypeScript 自测断言
+npm run test:labs                  # 顺序跑通全部 8 个可运行机试
+```
 
 ## 全栈 · AI · FDE 实战机试（6 篇）
 

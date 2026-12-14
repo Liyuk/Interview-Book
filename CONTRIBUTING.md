@@ -70,6 +70,7 @@ npm run check
 - `npm run typecheck`：TypeScript 严格类型检查
 - `npm run audit`：内容规范审计（`audit:content`）与 `catalog.json` 一致性检查（`generate-catalog --check`）
 - `npm test`：Vitest 单元测试与契约测试
+- `npm run test:labs`：从 `docs/coding/*.md` 抽取并运行全部 8 个 TypeScript 实战机试自测断言
 - `npm run build`：VitePress 生产构建
 
 如需检查外链可达性，可额外运行：
