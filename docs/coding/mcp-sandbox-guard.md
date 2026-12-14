@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # 2026 Agent 安全机试：MCP 工具注册表与沙箱权限门禁
 
+<LabStatusBar slug="mcp-sandbox-guard" />
+
 ## 机试题目背景（限时 45 分钟）
 
 随着 MCP（Model Context Protocol）与自主 Coding / Enterprise Agent 在生产环境普及，Agent 运行时面临全新的攻击面：**第三方 MCP Server 动态篡改工具描述注入指令（Tool Poisoning / Rug-Pull）、模型被间接提示词注入诱导读取 `../../etc/passwd`、通过外呼工具发起内网 SSRF 探测云元数据（`169.254.169.254`），以及无限调用循环与日志泄漏 Token**。

@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # AI 工程机试：BM25 + 向量 RRF 混合检索、ACL 过滤与 Eval 评分器
 
+<LabStatusBar slug="hybrid-rag-eval" />
+
 ## 机试题目背景（限时 45 分钟）
 
 在 2026 年的 AI Systems 与全栈工程师机试中，面试官很少再考“调一个向量数据库 SDK 存几段文本”，而是聚焦于**多租户权限零泄漏、混合检索召回稳定性、低置信度拒答，以及可量化的离线 Eval 评测门禁**。

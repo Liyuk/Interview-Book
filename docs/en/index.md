@@ -34,6 +34,31 @@ features:
     linkText: Launch Study Hub
 ---
 
+## Role-Based Quick Start
+
+<div class="role-quickstart-grid">
+  <a class="role-quickstart-card" href="./practice/?track=fullstack">
+    <strong>Full-Stack Track</strong>
+    <span>Modern Web, React 19, TypeScript, API contracts, auth, Postgres, Durable Execution, and coding labs.</span>
+    <em>Start Full-Stack Track →</em>
+  </a>
+  <a class="role-quickstart-card" href="./practice/?track=ai">
+    <strong>AI Systems &amp; Agents</strong>
+    <span>Streaming agentic UI, hybrid RAG &amp; ACLs, MCP/Skills, Coding Agent Harness, and security guardrails.</span>
+    <em>Start AI Track →</em>
+  </a>
+  <a class="role-quickstart-card" href="./practice/?track=fde">
+    <strong>Forward Deployed (FDE)</strong>
+    <span>Legacy adapters, BYOK/ZDR compliance, dual-layer reconciliation, golden evals, and live debugging.</span>
+    <em>Start FDE Track →</em>
+  </a>
+  <a class="role-quickstart-card" href="./practice/?track=sprint">
+    <strong>High-Leverage Sprint</strong>
+    <span>Focus purely on topics with complete runnable TypeScript labs, architecture playbooks, or deep dives.</span>
+    <em>Start Sprint →</em>
+  </a>
+</div>
+
 <div class="compass-banner">
   <div class="compass-banner__content">
     <span class="compass-banner__eyebrow">MECE BOUNDARY · INTERVIEW BOOK × INTERVIEW COMPASS</span>
@@ -45,6 +70,6 @@ features:
 
 ## How to Use This Handbook
 
-1. **Self-Contained Chapters with Collapsible Cheat-Sheets**: Start with the [Introduction](/en/guide/) and [6-Domain Learning Roadmap](/en/guide/roadmap). Every domain chapter embeds collapsible **Core Takeaways & Trade-off Matrices** (`<AnswerReveal>`) so chapters stay self-contained without wall-of-text bloat.
-2. **9 Runnable Labs & 10 System Design Scenarios**: Drill **9 runnable coding, AI security, and FDE live-debugging labs** in [Coding & Live Debugging Labs](/coding/) alongside **10 end-to-end architecture playbooks** in [System Design](/system-design/), including [Coding Agent Harness](/system-design/#coding-agent-harness) and [Local-First Sync Engines](/system-design/#local-first-sync).
-3. **Direct `#section` Study Hub & MECE Calibration**: Track mastery in the [Interactive Study Hub](/en/practice/)—jumping straight to exact `#section` anchors inside deep-dive chapters—then calibrate behavioral framing in [Interview Compass](https://liyuk.github.io/interview-compass/en/).
+1. **Role Tracks, 6-Domain Mastery Strip & Active Recall Drill**: Pick your role track above or launch the [Interactive Study Hub](/en/practice/) to inspect domain mastery, run **🎯 Quick Drill** active recall sessions, and jump directly to exact `#section` anchors.
+2. **8 CLI-Runnable TypeScript Labs & 10 System Design Scenarios**: Drill all coding, AI security, and FDE live-debugging labs in [Coding Labs](/coding/)—or run the entire suite locally with `npm run test:labs`—alongside **10 end-to-end architecture playbooks** in [System Design](/system-design/).
+3. **Self-Contained Cheat-Sheets & MECE Calibration**: Review collapsible **Core Takeaways & Trade-off Matrices** inside every domain chapter, then pair with [Interview Compass](https://liyuk.github.io/interview-compass/en/) for level-calibrated behavioral framing.

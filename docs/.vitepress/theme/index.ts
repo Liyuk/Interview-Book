@@ -4,6 +4,7 @@ import { h } from 'vue'
 import AnswerReveal from './components/AnswerReveal.vue'
 import ChapterProgress from './components/ChapterProgress.vue'
 import GitHubStars from './components/GitHubStars.vue'
+import LabStatusBar from './components/LabStatusBar.vue'
 import StudyDashboard from './components/StudyDashboard.vue'
 import './custom.css'
 
@@ -18,6 +19,7 @@ const theme: Theme = {
     app.component('StudyDashboard', StudyDashboard)
     app.component('ChapterProgress', ChapterProgress)
     app.component('AnswerReveal', AnswerReveal)
+    app.component('LabStatusBar', LabStatusBar)
   },
 }
 

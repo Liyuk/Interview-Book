@@ -6,6 +6,8 @@ section: Coding Challenges
 
 # 前端机试：内存文件管理系统
 
+<LabStatusBar slug="file-manager" />
+
 ## 机试题目背景（限时 45 分钟）
 
 在前端高频实战机试中，除了单点算法，面试官越来越倾向考察**领域建模与状态一致性管理**。本题要求实现一个**纯内存虚拟文件管理系统（In-Memory Virtual File System）**，整合以下三大核心子系统：
@@ -50,6 +52,8 @@ section: Coding Challenges
 <AnswerReveal title="查看系统设计与 TypeScript 核心实现">
 
 ```ts
+import assert from 'node:assert/strict'
+
 export type OpenMode = 'r' | 'w' | 'rw'
 
 interface BaseNode {
@@ -435,6 +439,33 @@ export class MemoryFileSystem {
     }
   }
 }
+
+function runSelfTests() {
+  const fs = new MemoryFileSystem()
+  fs.mkdir('/projects/demo', { recursive: true })
+  assert.equal(fs.cd('/projects/../projects/demo'), '/projects/demo')
+  assert.equal(fs.back(), '/')
+  assert.equal(fs.forward(), '/projects/demo')
+
+  const fd = fs.open('notes.txt', 'rw')
+  fs.write(fd, 'hello vector rag')
+  assert.equal(fs.seek(fd, 6), 6)
+  assert.equal(fs.read(fd), 'vector rag')
+  assert.deepEqual(fs.searchContent('vector'), ['/projects/demo/notes.txt'])
+
+  fs.truncate(fd, 5)
+  fs.seek(fd, 0)
+  assert.equal(fs.read(fd), 'hello')
+  assert.deepEqual(fs.searchContent('vector'), [])
+
+  fs.close(fd)
+  fs.rm('/projects', { recursive: true })
+  assert.equal(fs.ls('/').length, 0)
+
+  console.log('[file-manager] All assertions passed.')
+}
+
+runSelfTests()
 ```
 
 </AnswerReveal>

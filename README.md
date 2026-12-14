@@ -6,7 +6,7 @@
 [![Deploy](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml)
 [![Link Check](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3eaf7c.svg)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6.svg)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178c6.svg)](https://www.typescriptlang.org/)
 [![VitePress 1.6](https://img.shields.io/badge/VitePress-1.6-646cff.svg)](https://vitepress.dev/)
 
 > 面向 **Full-Stack（全栈工程）· AI Systems（AI 系统工程）· Forward Deployed Engineers（FDE 驻场交付）** 的开源技术知识体系、可运行实战机试、端到端系统设计与交互式学习手册。
@@ -19,11 +19,11 @@
 
 [![Interview Book 中文首页](.github/assets/home-zh.png)](https://liyuk.github.io/Interview-Book/)
 
-*在线文档站首页：整合 MECE 六大能力域导读、实战机试入口与 Interview Compass 边界说明。*
+*在线文档站首页：整合岗位直达入口、MECE 六大能力域导读与 Interview Compass 边界说明。*
 
 [![Study Hub 交互式题库自测](.github/assets/study-hub-zh.png)](https://liyuk.github.io/Interview-Book/practice/)
 
-*Study Hub 交互式自测台：支持分类/难度/掌握状态筛选、`#section` 锚点精准直达与本地进度 JSON 导入导出。*
+*Study Hub 交互式自测台：提供 6 域掌握度条、岗位路线切换、🎯 主动回忆抽题、URL 筛选同步与 `#section` 锚点精准直达。*
 
 ---
 
@@ -31,12 +31,12 @@
 
 `Interview Book` 旨在消除碎片化检索与二手资料噪音，围绕“扎实计算机基础 + 现代全栈、AI 与真实交付视野”构建结构化、可验证的开源工程手册：
 
-- **316 题索引 × MECE 6 域**：以互相独立、完全穷尽（MECE）的六个能力域组织全书，覆盖现代 Web、后端 API 与数据层、云原生工程化、AI 全栈与 Agent、FDE 驻场交付及 CS 基础。
-- **45+ 个章节内嵌 `<AnswerReveal>` 权衡速查卡片**：核心章节的每个二级专题下均配有可折叠高密度速查矩阵与生产避坑清单，先独立思考、再展开对照，让知识库本身自成一体。
-- **9 个可运行 TypeScript 实战机试**：提供严格模式 TypeScript 参考实现与边界测试用例，覆盖混合 RAG 与 Eval 评分器、持久化工作流 Saga、MCP 安全沙箱门禁、幂等 Webhook、Agent 工具循环及 FDE 现场排障。
+- **316 题索引 × MECE 6 域 × 岗位路线直达**：以互相独立、完全穷尽（MECE）的六个能力域组织全书，支持一键切换 **全栈 / AI 全栈 / FDE / 高频冲刺** 路线并实时统计 6 域掌握度。
+- **45+ 个章节内嵌 `<AnswerReveal>` 权衡速查卡片 + 章节逐题打卡**：每个核心章节二级专题下配有高密度速查矩阵，顶部支持就地展开「逐题打卡清单」直接同步掌握进度。
+- **8 个 CLI 一键可运行 TypeScript 机试 + 1 篇 FDE 排障剧本**：全部 8 个代码机试均内置零网络 `node:assert/strict` 自测断言，支持 `npm run lab -- <slug>` 与 `npm run test:labs` 直接从 Markdown 文档抽取运行验证。
 - **10 大端到端系统设计**：贯穿 `Client -> API/Auth -> Storage/Queue -> AI/Integration -> Observability` 全链路闭环，包含 Coding Agent Harness 与 Local-First Sync Engine。
-- **Study Hub `#section` 精准直达与本地 JSON 备份**：基于 Vue 3 + TypeScript 的本地优先自测台，进度纯本地存储于浏览器 `localStorage`，支持精确跳转对应章节小节与跨设备 JSON 备份恢复。
-- **严格 TS + 内容/外链审计 + Vitest 质量门禁**：内置确定性目录生成器（`generate:catalog`）、Markdown 与链接审计 CLI（`audit:content` / `audit:links`）、Vitest 契约测试与 GitHub Actions 自动化门禁。
+- **主动回忆抽题台 + Study Hub `#section` 精准直达**：内置「🎯 抽一题自测」卡片与浏览器端 `localStorage` 本地追踪、URL 筛选状态持久化及跨设备 JSON 导入导出。
+- **严格 TS + 内容/外链审计 + Vitest + Lab 质量门禁**：内置确定性目录生成器（`generate:catalog`）、Markdown/链接审计 CLI、Vitest 契约测试、Executable Docs Runner 与 GitHub Actions CI/CD。
 
 ---
 
@@ -49,7 +49,7 @@
 | **3. 工程化、云与可靠性** | Vite/Monorepo、Node 24 运行时、测试金字塔、RUM/CWV、容器多阶段构建、Edge/Serverless、SLI/SLO 与 OpenTelemetry | [Engineering](docs/guide/engineering.md) · [Architecture](docs/guide/architecture.md) |
 | **4. AI 全栈与 Agent 工程** | 流式 Agentic UI/WebRTC、混合检索 RAG/ACL、MCP/Skills 与 Coding Agent Harness、Prompt Caching 与安全门禁 | [AI Systems & Agents](docs/guide/ai-systems.md) |
 | **5. FDE 驻场交付与集成** | 遗留系统与 BYOK/ZDR 私有化、双层防幻觉与冷启动 Golden Eval、Adapter 防分叉抽象、全链路 Live Debugging | [Forward Deployed Engineering](docs/guide/fde.md) |
-| **6. 实战机试、系统设计与 CS 基础** | 9 个可运行机试、10 大端到端系统设计、OS/网络/算法/编译/存储与分布式理论、专题深挖与团队成长 | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
+| **6. 实战机试、系统设计与 CS 基础** | 9 个实战机试（8 个 CLI 可运行 + 1 排障剧本）、10 大系统设计、OS/网络/算法/编译/分布式理论、专题深挖与团队成长 | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
 
 配套导读与交互入口：[Introduce 导读](docs/guide/index.md) · [Entry 入门路线](docs/guide/entry.md) · [Collection 专题深挖](docs/Collection/Events.md) · [Study Hub 在线自测台](docs/practice/index.md)
 
@@ -83,7 +83,7 @@
 
 | 维度 | Interview Book（本项目） | Interview Compass |
 | --- | --- | --- |
-| **核心职责** | 技术原理、9 个可运行机试、10 大端到端系统设计、速查权衡矩阵与学习进度追踪 | 岗位职责、考察意图、行为追问、1–4 档证据锚点、六步归因表达与职级校准 |
+| **核心职责** | 技术原理、9 个实战机试、10 大端到端系统设计、速查权衡矩阵与学习进度追踪 | 岗位职责、考察意图、行为追问、1–4 档证据锚点、六步归因表达与职级校准 |
 | **答案策略** | **提供参考解法、边界用例与方案权衡对比** | **刻意不提供标准答案**，引导结合真实项目证据阐述判断与量化结果 |
 
 ---
@@ -101,15 +101,18 @@ npm ci
 npm run dev
 ```
 
-常用校验与构建命令：
+常用校验、机试运行与构建命令：
 
 ```bash
-npm run generate:catalog  # 重新生成 docs/.vitepress/data/catalog.json
-npm run typecheck         # TypeScript 严格类型检查
-npm run audit             # 内容规范审计 + catalog 一致性检查
-npm test                  # 运行 Vitest 单元测试与契约测试
-npm run check             # 完整质量门禁（typecheck -> audit -> test -> build）
-npm run audit:links       # 额外检查外部链接可达性
+npm run lab -- --list              # 列出所有可从 Markdown 直接抽取运行的 TS 机试
+npm run lab -- mcp-sandbox-guard   # 运行单个机试的 TypeScript 实现与自测断言
+npm run test:labs                  # 顺序执行全部 8 个可运行 TS 机试
+npm run generate:catalog           # 重新生成 docs/.vitepress/data/catalog.json
+npm run typecheck                  # TypeScript 严格类型检查
+npm run audit                      # 内容规范审计 + catalog 一致性检查
+npm test                           # 运行 Vitest 单元测试与契约测试
+npm run check                      # 完整质量门禁（typecheck -> audit -> test -> test:labs -> build）
+npm run audit:links                # 额外检查外部链接可达性
 ```
 
 ---
