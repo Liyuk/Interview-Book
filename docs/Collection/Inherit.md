@@ -1,6 +1,10 @@
-## Q: 继承
+---
+title: 继承与原型链
+difficulty: intermediate
+section: JS Principles
+---
 
-## A: 
+# 继承与原型链
 
 `Author: @liyuk @高程（三）`
 
@@ -230,11 +234,16 @@ if (typeof Object.create !== "function") {
 }
 ```
 
-## ES6 
+## ES6+
 ### Class extends `@ruanyifeng`
-es6的class其实就是个语法糖，babel转出来的依旧是寄生组合式继承。
-具体的使用没有太多的可以说的，需要注意super即可以当函数，也可以实例。这部分不做细说，因为很复杂，有兴趣参考[es6 Class的继承](http://es6.ruanyifeng.com/#docs/class-extends#super-关键字)。  
-需要注意的是，**ES5的继承，实质是先创造子类的实例对象this，然后再将父类的方法添加到this上面（Parent.apply(this)）。ES6 的继承机制完全不同，实质是先创造父类的实例对象this（所以必须先调用super方法），然后再用子类的构造函数修改this。**
+es6的class其实就是个语法糖，底层核心原型链模型依然遵循寄生组合式继承（外加静态属性继承与内置构造器继承能力）。
+需要注意 `super` 既可以作为函数在 `constructor` 中调用，也可以作为对象访问父类原型或静态方法。详细规范可参考 [ES6 Class 的继承](https://es6.ruanyifeng.com/#docs/class-extends)。  
+需要注意的是，**ES5的继承，实质是先创造子类的实例对象this，然后再将父类的方法添加到this上面（Parent.apply(this)）。ES6 的继承机制完全不同，实质是先由父类构造函数创建并初始化实例对象this（所以派生类构造函数中必须先调用 `super()`），然后再用子类的构造函数修改this。**
+
+#### ES6+ `class / extends` 自检要点
+1. **双原型链**：`Sub.prototype.__proto__ === Super.prototype`（实例方法继承），同时 `Sub.__proto__ === Super`（静态方法与静态属性继承，从而支持继承 `Array`、`Error` 等内置构造器）。
+2. **`super()` 强制前置**：在 `constructor` 中引用 `this` 前必须先调用 `super(...)`，否则抛出 `ReferenceError`。
+3. **ES2022 私有字段与类字段初始化顺序**：`#private` 字段严格绑定在类内部作用域，不挂载于原型链也不被子类直接继承；实例字段在 `super()` 返回后立即初始化，早于子类构造函数剩余代码执行。
 
 ### Object.setPrototypeOf
 将一个指定的对象的原型设置为另一个对象或者null  

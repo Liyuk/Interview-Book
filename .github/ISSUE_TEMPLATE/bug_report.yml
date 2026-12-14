@@ -1,0 +1,49 @@
+name: Bug / Broken Link / Content Error
+description: Report a broken link, content inaccuracy, or documentation site bug.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请尽量提供具体页面链接或文件路径，方便快速定位修复。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Issue Type / 问题类型
+      options:
+        - Broken link / 失效链接
+        - Content inaccuracy or typo / 内容勘误或错别字
+        - Site UI or navigation bug / 站点界面或交互问题
+        - Build or tooling issue / 构建或脚本工具问题
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page URL or File Path / 页面链接或文件路径
+      description: Example: https://liyuk.github.io/Interview-Book/guide/basic or docs/guide/basic.md
+      placeholder: docs/guide/basic.md
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: Describe the broken link, content error, or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior or suggested fix / 期望结果或修复建议
+      description: Optional suggested correction or replacement link.
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment (if UI/build bug) / 环境信息（可选）
+      placeholder: "Browser / OS / Node version (e.g. Chrome 130, Node 24)"
+    validations:
+      required: false

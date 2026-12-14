@@ -1,0 +1,55 @@
+name: New Question / Coding Challenge
+description: Propose a new interview topic, coding challenge, or system design case study.
+title: "[Question]: "
+labels: ["enhancement", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提交新的面试题、手写编码题或前端系统设计案例！
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / 所属模块
+      options:
+        - Basic (HTML / CSS / JS 基础)
+        - Advanced (进阶原理与浏览器)
+        - Framework (React / Vue / 运行时)
+        - Engineering (工程化 / 构建 / 性能)
+        - AI Frontend (AI 应用与工程)
+        - Coding (手写代码 / 算法实战)
+        - System Design (前端系统设计)
+        - Architecture / Foundation / Team
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty / 难度评估
+      options:
+        - basic
+        - intermediate
+        - advanced
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Question or Challenge Prompt / 题目描述
+      description: Clear problem statement or interview question.
+    validations:
+      required: true
+  - type: textarea
+    id: key_points
+    attributes:
+      label: Key Takeaways & Solution Outline / 核心考察点与参考思路
+      description: What makes a strong answer? Include edge cases or follow-up questions if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References / 参考资料（可选）
+      description: Authoritative HTTPS links (MDN, specs, official docs).
+    validations:
+      required: false

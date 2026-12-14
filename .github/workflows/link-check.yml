@@ -1,0 +1,62 @@
+name: External Link Check
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check external links and write summary
+        run: |
+          set +e
+          npx tsx scripts/check-external-links.ts --json > link-report.json
+          EXIT_CODE=$?
+          set -e
+
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("link-report.json", "utf8"));
+            const lines = [
+              "## External Link Check Report",
+              "",
+              "| Metric | Count |",
+              "| --- | ---: |",
+              `| Total unique URLs | ${report.total} |`,
+              `| OK (2xx/3xx) | ${report.ok} |`,
+              `| Bot-gated (403/405/429) | ${report.botGated} |`,
+              `| Warnings (timeouts/rate-limits) | ${report.warnings} |`,
+              `| Hard failures (DNS/404/410/5xx) | ${report.hardFailures} |`,
+              "",
+            ];
+            const nonOk = report.results.filter((r) => r.status !== "ok");
+            if (nonOk.length > 0) {
+              lines.push("### Non-OK Links", "", "| Status | URL | Detail | Sources |", "| --- | --- | --- | --- |");
+              for (const item of nonOk.slice(0, 100)) {
+                const sources = item.sources.join(", ");
+                lines.push(`| ${item.status} | ${item.url} | ${item.detail} | ${sources} |`);
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "::warning::External link check reported hard failures; see job summary for details."
+          fi

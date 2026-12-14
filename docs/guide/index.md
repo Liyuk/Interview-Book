@@ -6,44 +6,67 @@ title: Introduce
 
 ## Abstract
 
-网络上的资源其实已经足够多了，所以在进行搜索的时候需要极大的筛选成本。为了减少这种低效的筛选，我将一些零散的知识整理在一起。
+网络上的技术资料足够多，但往往碎片化且良莠不齐，搜索与筛选的隐性成本极高。**Interview Book v2.0** 面向**全栈工程师、AI 应用工程师与驻场交付工程师（FDE）**，在保留计算机基础与底层原理主线的同时，系统梳理 2026 年主流技术栈的知识地图、可执行手写/实战机试、端到端系统设计与交互式自测台。
 
-## Guidance
-`Entry`这个部分是几个前端知识库的链接，里面的内容比较浅显易懂。先看看整个结构性的题目，找到自己的知识的盲区，再去针对性学习。
+## MECE 六大能力域地图（6-Domain Map）
 
-`Basic`是一些基础、简单的面试题，可以在`Entry`中的找到更全的题目内容。  
+全书按照互相独立、完全穷尽（MECE）的六个能力域组织，既支持按章节系统精读，也支持按岗位短板精准定位：
 
-`Advanced`则是一些稍微有难度的题目，主要来自于日常的思考、交流，以及一些常见的前端的进阶问题、算法题。  
+| 能力域 | 核心覆盖 | 对应章节 |
+| --- | --- | --- |
+| **1. 客户端与现代 Web** | HTML5/ARIA、CSS 布局体系、JS 底层机制、TS 类型系统、React 18/19、Vue 3 与元框架 | [Basic](/guide/basic) · [Advanced](/guide/advanced) · [Framework](/guide/framework) |
+| **2. 后端、API 与数据层** | REST/GraphQL/tRPC、幂等与 Webhook、OAuth 2.1/RLS 多租户、零停机迁移、Outbox 与限流熔断 | [Backend, API & Data](/guide/backend-data) |
+| **3. 工程化、云与可靠性** | Vite/Monorepo、测试金字塔、RUM/CWV、容器多阶段构建、Edge/Serverless、SLI/SLO 与 OpenTelemetry | [Engineering](/guide/engineering) · [Architecture](/guide/architecture) |
+| **4. AI 全栈与 Agent 工程** | 流式 Agentic UI、Human-in-the-Loop、混合检索 RAG/ACL、Tool-Calling 编排与 Eval/安全/成本治理 | [AI Systems & Agents](/guide/ai-systems) |
+| **5. FDE 驻场交付与集成** | 遗留系统与脏数据治理、48 小时 PoC 到 SLA、Adapter 防分叉抽象、全链路 Live Debugging 与复盘 | [Forward Deployed Engineering](/guide/fde) |
+| **6. 实战机试、系统设计与 CS 基础** | 可运行手写/FDE 机试、端到端系统设计、OS/网络/算法/编译/分布式理论、专题深挖与团队成长 | [Coding](/coding/) · [System Design](/system-design/) · [Foundation](/guide/foundation) · [Team](/guide/team) |
 
-`Framework`则是跟框架、原理相关的题目。  
+## 全书章节导航
 
-`Team`这个部分则是关于团队管理、以及个人非技术上的一些发展相关的杂谈。
+- [Entry 入门路线](/guide/entry)：精选一手官方文档与全栈 / AI / FDE 核心资料索引，先建立整体框架。
+- [Basic 基础](/guide/basic)：现代 HTML5/ARIA、CSS 布局与容器查询、JavaScript 核心机制与 Web API。
+- [Advanced 进阶 & TS](/guide/advanced)：关键渲染路径、JS 深层机制、TypeScript 类型系统、异步运行时与 Web 安全。
+- [Framework 现代框架](/guide/framework)：React 18/19 并发与 RSC、Vue 3 响应式与编译优化、元框架、徒手造轮子与 Node/Edge Runtime。
+- [Backend, API & Data](/guide/backend-data)：API 契约、认证授权与多租户 RLS、事务建模与零停机迁移、缓存/Outbox 与高并发韧性。
+- [Engineering 工程化与运维](/guide/engineering)：Vite/Monorepo、测试金字塔、RUM/CWV、a11y/i18n，以及容器、边缘部署与 SLI/SLO 可观测性。
+- [AI Systems & Agents](/guide/ai-systems)：流式交互与 Agentic UI、混合 RAG 与上下文工程、Tool-Calling 容错编排与 Eval/安全/成本治理。
+- [Forward Deployed Engineering (FDE)](/guide/fde)：企业集成与脏数据治理、0→1 快速原型与止损、通用产品抽象以及 Live Debugging 现场排障。
+- [Coding 手写与实战机试](/coding/)：涵盖经典算法/异步题与全栈/AI/FDE 实战机试（含[幂等 Webhook](/coding/webhook-idempotency)、[Agent 工具循环](/coding/agent-tool-loop)、[现场排障实战](/coding/live-debugging)等）。
+- [System Design 端到端系统设计](/system-design/)：从前端虚拟列表/协同编辑到高可用后端网关、流式 RAG 与实时系统的端到端架构拆解。
+- [Architecture 系统架构思考](/guide/architecture)：领域分层、Design System 资产治理、微前端取舍、边缘分发与渐进式灰度发布。
+- [Foundation 计算机基础](/guide/foundation)：操作系统、计算机组成、网络协议、算法与数据结构、编译原理以及存储引擎与分布式系统理论。
+- [Team 团队与成长](/guide/team)：工程师成长阶段与技术团队协作管理随笔。
+- [Study Hub 交互式题库自测](/practice/)：支持关键词搜索、按章节/难度/掌握状态筛选以及本地进度 JSON 导入导出。
+- [Interview Compass 分工与表达](/guide/interview-compass)：明确知识训练与面试表达的 MECE 分工边界。
 
-`Foundation`这个部分是计算机基础的概念，包括计算机组成原理、操作系统、编译原理、计算机网络、数据结构与算法、数据库系统、软件工程。这个部分就是所谓的补基础，构建完整的计算机体系结构，是向上成长的过程中必不可少的。  
+## 与 Interview Compass 的 MECE 分工
 
-### 进阶：Interview Compass
+**Interview Book** 与姊妹项目 **[Interview Compass](https://liyuk.github.io/interview-compass/)** 坚持严格的职责正交（MECE），各自解决面试与成长链路中完全不同的一半问题：
 
-完成知识梳理后，可以继续使用 [Interview Compass](https://liyuk.github.io/interview-compass/) 练习如何表达自己的经历。这套问题框架覆盖从初级工程师、资深工程师到资深技术管理者的不同职责阶段，通过问题意图、上下文追问和可观察的信号，帮助候选人准备面试表达，也为面试官设计问题、工程师进行晋升复盘提供参考。选择与你目标和职责阶段相符的问题，结合自己的具体经历说明背景、行动、判断与结果；这些信号用于辅助思考，不是标准答案或机械评分表。
+| 维度 | Interview Book（本项目） | Interview Compass |
+| --- | --- | --- |
+| **核心定位** | **技术硬实力训练场**：知识体系、原理深挖与工程判断力 | **表达与职级校准器**：面试提问框架、晋升复盘与面试官校准 |
+| **覆盖内容** | 6 大技术能力域、可执行手写与 FDE 机试、端到端系统设计、学习进度追踪 | 岗位职责、考察意图、行为追问、1–4 档证据锚点、六步归因表达与职级校准 |
+| **答案策略** | **提供参考解法、边界测试与工程权衡对比**，帮助你把技术问题真正做对、讲透 | **刻意不提供标准答案**，防止机械背诵，引导结合真实项目证据阐述判断与结果 |
+| **适用阶段** | 查漏补缺、刷透编码与架构设计、日常技术复盘 | 面试前表达梳理、行为面追问演练、晋升答辩与面试官设计追问 |
 
-**对于这种资讯类的repo来说，很少有提及基础的重要性，希望能够引起阅读者的重视**。    
-
-**欢迎大家在issue里留下自己的奇思妙想，或者直接pr。**  
+> 建议先在本书的 [交互式题库自测](/practice/) 夯实硬核技术底气，再前往 [Interview Compass](https://liyuk.github.io/interview-compass/) 把真实项目决策打磨成符合目标职级预期的结构化表达。
 
 ## Hortation
-希望大家能够带着成为一个优秀的软件工程师的想法，来合理的利用这份资料。  
 
-这份资料并非单纯的前端工程师的面试题，我更希望它能够在工程师成长的道路上，起到梳理知识结构的作用。可以精通前端，但不要局限在狭义的前端，将知识面扩展到后端，了解更多基础的知识结构，才能够成为更加优秀的工程师。   
+希望大家能够带着成为一个优秀的软件工程师的想法，来合理地利用这份资料。
 
-这里面大部分的题目都是非常规的提问法，但涉及知识点都极其基础。后续我们可能会添加一些别的方向的内容，比如node、go之类的，但主要还是跟进前端的新动态。  
+这份资料从来不是单纯的前端面试背诵清单，我更希望它能够在工程师成长的道路上起到梳理知识结构的作用。在今天，工程边界已经自然延伸到全栈 API、数据一致性、AI 智能体与面向客户的现场交付——**扎实的基础 + 端到端的系统视野**，才能在复杂真实环境里持续交付价值。
 
-最后提到需要辩证地看待这种资源，它只是知识结构，而非万灵药，更多的知识还需要在工作中去实践、去学习。
+最后需要辩证地看待这种资源：它只是知识结构，而非万灵药，更多的能力还需要在真实项目中去实践、去验证、去总结。
 
 **“非知之难，行之惟难；非行之难，终之斯难。”——魏征**
 
 ## Contributors
+
 [@liyuk](https://github.com/Liyuk)  
 [@onion](https://github.com/dcy0701)  
 [@heaven](https://github.com/NE-SmallTown)  
 [@Tristan](https://github.com/Troland)  
 [@张庆东](https://github.com/q986171791)  
-[@moyu](https://github.com/moyuling)  
+[@moyu](https://github.com/moyuling)

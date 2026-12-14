@@ -1,31 +1,29 @@
+---
+title: 闭包之魔芋理解
+difficulty: intermediate
+section: JS Principles
+---
+
 # 闭包之魔芋理解
 
 `Author: @魔芋`
 
 纯属个人理解，可能存在错误。欢迎指教。
 
-
-
 ### 【魔芋】概念解释：
 
 01，在一个函数内声明一个函数，形成了嵌套函数。此时，外边的函数称为外部函数。内部的称为内部函数。或称为父函数和子函数。
 
-
-
-02，闭包wiki:<https://en.wikipedia.org/wiki/Closure_%28computer_programming>
-
- 
+02，闭包 Wiki：[Wikipedia: Closure (computer programming)](https://en.wikipedia.org/wiki/Closure_(computer_programming))
 
 03，JS采用词法作用域（lexical scoping），函数的执行依赖于函数作用域，这个作用域是在函数定义时决定的，而不是函数调用时决定的。
 
 - 词法作用域：词法作用域也叫静态作用域，是指作用域在词法解析阶段就已经确定了，不会改变。
 - 动态作用域：是指作用域在运行时才能确定。
 
-
-
 参看下面的例子，引自[杨志的回答](https://www.zhihu.com/question/20032419/answer/13742892)
 
-```
+```js
 var foo=1;
 
 function static(){
@@ -110,7 +108,7 @@ function static(){
 
 代码：
 
-```
+```js
 function fn1() {
     var a = 1;
     
@@ -136,7 +134,7 @@ fn1();
 
 简单的例子：
 
-```
+```js
 function outter(){
     var x = 0;
     return function(){
@@ -171,7 +169,7 @@ console.log(b());
 
 ### 【Q】请写出一个闭包实例？
 
-```
+```js
 function moyu(){
     var name = "魔芋";
     return function(){
