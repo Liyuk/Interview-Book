@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability / 安全漏洞报告
+    url: https://github.com/Liyuk/Interview-Book/security/advisories/new
+    about: Please report security vulnerabilities privately via GitHub Security Advisories.
+  - name: Contributing Guide / 贡献指南
+    url: https://github.com/Liyuk/Interview-Book/blob/master/CONTRIBUTING.md
+    about: Read the contributor guide before submitting content or code changes.

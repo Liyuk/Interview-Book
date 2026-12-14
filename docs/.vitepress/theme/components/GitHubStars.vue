@@ -1,15 +1,21 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
-const stars = ref(null)
+interface GitHubRepoResponse {
+  stargazers_count?: number
+}
+
+const stars = ref<string | null>(null)
 
 onMounted(async () => {
   try {
     const response = await fetch('https://api.github.com/repos/Liyuk/Interview-Book')
     if (!response.ok) return
 
-    const repository = await response.json()
-    stars.value = new Intl.NumberFormat().format(repository.stargazers_count)
+    const repository = (await response.json()) as GitHubRepoResponse
+    if (typeof repository.stargazers_count === 'number') {
+      stars.value = new Intl.NumberFormat().format(repository.stargazers_count)
+    }
   } catch {
     // Keep the GitHub link available if the public API is temporarily unavailable.
   }

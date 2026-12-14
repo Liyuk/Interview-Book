@@ -1,7 +1,7 @@
 {
   "name": "interview-book",
-  "version": "1.0.0",
-  "description": "interview book",
+  "version": "2.0.0",
+  "description": "Open-source technical handbook, practical coding lab, and end-to-end system design guide for Full-Stack, AI Systems, and Forward Deployed Engineers (FDE)",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,25 +11,43 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
+    "typecheck": "tsc --noEmit",
+    "generate:catalog": "tsx scripts/generate-catalog.ts",
+    "audit:content": "tsx scripts/audit-content.ts",
+    "audit:links": "tsx scripts/check-external-links.ts",
+    "audit": "tsx scripts/audit-content.ts && tsx scripts/generate-catalog.ts --check",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run audit && npm test && npm run build",
     "deploy": "gh workflow run deploy.yml --ref master"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mountain-Buzhou/Interview-Book.git"
+    "url": "git+https://github.com/Liyuk/Interview-Book.git"
   },
   "keywords": [
     "interview",
-    "frontend",
-    "engineer"
+    "fullstack",
+    "ai-engineering",
+    "fde",
+    "forward-deployed-engineer",
+    "typescript",
+    "system-design",
+    "coding-challenges",
+    "vitepress"
   ],
-  "author": "liyuk",
-  "license": "ISC",
+  "author": "Liyuk",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Mountain-Buzhou/Interview-Book/issues"
+    "url": "https://github.com/Liyuk/Interview-Book/issues"
   },
-  "homepage": "https://github.com/Mountain-Buzhou/Interview-Book#readme",
+  "homepage": "https://liyuk.github.io/Interview-Book/",
   "devDependencies": {
-    "vitepress": "1.6.4"
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitepress": "1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.13"
   },
   "overrides": {
     "vite": "6.4.5",

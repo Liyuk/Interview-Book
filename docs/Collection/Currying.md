@@ -1,6 +1,10 @@
-## Q: Currying
+---
+title: 柯里化 Currying
+difficulty: intermediate
+section: Coding Challenges
+---
 
-## A: 
+# 柯里化 Currying
 
 `Author: @liyuk`
 `Proofreader: @沉禹`
@@ -22,15 +26,13 @@
 
 [贺老关于《Functional Programming in Javascript === Garbage》的吐槽](https://github.com/hax/hax.github.com/issues/14)   
 
-[Jim的吐槽: JavaScript可以作为函数式语言学习吗？ - Jim Liu的回答 - 知乎](
-https://www.zhihu.com/question/36525679/answer/67924020)
+[Jim的吐槽: JavaScript可以作为函数式语言学习吗？ - Jim Liu的回答 - 知乎](https://www.zhihu.com/question/36525679/answer/67924020)
 
 ---
 ### 面试题库
 
-柯里化(Currying)具有：延迟计算、参数复用、动态生成函数的作用。相关的出题都是围绕着三个点来的，同时需要明确理解Clojure与Currying之间的联系（[简单了解Clojure与Lisp](https://www.jianshu.com/p/a41a9a46e0a1?utm_campaign=maleskine&utm_content=note&utm_medium=seo_notes&utm_source=recommendation))。但网上的资料都过于浅显，所以还是需要自己去做一些深入的了解。  
-接下来说面试题，主要引用了[柯里化在工程中有什么好处? - 赵雨森的回答 - 知乎](
-https://www.zhihu.com/question/37774367/answer/192978122)，以及我之前积累的几段代码。
+柯里化(Currying)具有：延迟计算、参数复用、动态生成函数的作用。相关的出题都是围绕着三个点来的，同时需要明确理解Clojure与Currying之间的联系（[简单了解Clojure与Lisp](https://www.jianshu.com/p/a41a9a46e0a1?utm_campaign=maleskine&utm_content=note&utm_medium=seo_notes&utm_source=recommendation)）。但网上的资料都过于浅显，所以还是需要自己去做一些深入的了解。  
+接下来说面试题，主要引用了[柯里化在工程中有什么好处? - 赵雨森的回答 - 知乎](https://www.zhihu.com/question/37774367/answer/192978122)，以及我之前积累的几段代码。
 
 #### 延迟计算
 
@@ -205,7 +207,7 @@ Ramda 主要特性如下：
 - Ramda 函数本身都是自动柯里化的。这可以让你在只提供部分参数的情况下，轻松地在已有函数的基础上创建新函数。
 - Ramda 函数参数的排列顺序更便于柯里化。通常最后提供要操作的数据。
 最后两点一起，使得将多个函数构建为简单的函数序列变得非常容易，每个函数对数据进行变换并将结果传递给下一个函数。Ramda 的设计能很好地支持这种风格的编程。
-[Document](http://ramdajs.com/0.19.0/index.html)
+[Document](https://ramdajs.com/)
 [Github](https://github.com/ramda/ramda)
 
 #### Lodash.js / Underscore.js
@@ -213,11 +215,11 @@ Ramda 主要特性如下：
 Lodash
 是一个一致性、模块化、高性能的 JavaScript 实用工具库。  
 
-[Lodash document](https://www.lodashjs.com)  
+[Lodash document](https://lodash.com/)  
 
 Underscore一个JavaScript实用库，提供了一整套函数式编程的实用功能，但是没有扩展任何JavaScript内置对象。它是这个问题的答案：“如果我在一个空白的HTML页面前坐下， 并希望立即开始工作， 我需要什么？“...它弥补了部分jQuery没有实现的功能,同时又是Backbone.js必不可少的部分。
 
-[Underscore document](http://underscorejs.org)
+[Underscore document](https://underscorejs.org/)
 
 ---
 ## Roast: 

@@ -29,8 +29,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build documentation
-        run: npm run build
+      - name: Verify and build documentation
+        run: npm run check
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

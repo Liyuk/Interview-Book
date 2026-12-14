@@ -1,50 +1,51 @@
-## Q: sprite（雪碧图）知道吗？svg雪碧图了解吗？
+---
+title: 雪碧图与现代 SVG 图标体系
+difficulty: basic
+section: Web & Engineering
+---
 
-## A:
+# 雪碧图与现代 SVG 图标体系
 
-#### 雪碧图
+## 一、传统 CSS 雪碧图（CSS Sprites）
 
-概念：将多个小图片拼接到一个图片中。通过background-position和元素尺寸调节需要显示的背景图案。
+**概念**：在 HTTP/1.1 时代，浏览器对同一域名并发连接数有限（通常 6 个），每个小图标的独立请求都会带来 TCP/HTTP 头部与排队开销。CSS 雪碧图将多个小位图拼接到一张大图中，通过 `background-image`、`background-position` 与元素宽高裁剪显示目标区域。
 
+- **历史优势**：显著减少 HTTP/1.1 请求数；同一张图内的重复色块提升压缩率；预先加载避免 `:hover` 切换图标时出现闪烁。
+- **维护痛点**：图标增删改需要重新拼图并计算坐标；位图在高分屏（Retina / 2x / 3x）下容易模糊；难以动态修改单色图标颜色。
+- **参考资料**：[CSS Image Sprites (CSS-Tricks)](https://css-tricks.com/css-sprites/)
 
+---
 
-优点：
+## 二、HTTP/2+ 与现代 SVG 图标方案演进
 
-1. 减少HTTP请求数，极大地提高页面加载速度。
-2. 增加图片信息重复度，提高压缩比，减少图片大小。
-3. 更换风格方便，只需在一张或几张图片上修改颜色或样式即可实现。
+随着 **HTTP/2 多路复用（Multiplexing）** 与 **HTTP/3** 的普及，合并位图请求已不再是核心性能瓶颈。现代前端图标体系主要演进为以下两种 SVG 方案：
 
-缺点：
+### 1. SVG 雪碧图（`<symbol>` + `<use>`）
 
-1. 图片合并麻烦。
-2. 维护麻烦，修改一个图片可能需要从新布局整个图片，样式。
+通过构建插件（如 `vite-plugin-svg-icons`）将所有 `.svg` 图标汇总为一个隐藏的内联 `<svg>` 容器，每个图标封装为一个 `<symbol id="icon-name" viewBox="...">`，业务代码中按 ID 引用：
 
+```html
+<svg class="icon" aria-hidden="true">
+  <use href="#icon-search"></use>
+</svg>
+```
 
+> 说明：现代浏览器已统一推荐使用 `href="#id"`，不再强制使用已废弃的 `xlink:href`。
 
-实现方法：
+**优点**：
+- 矢量无损，天然适配任意 DPR 高分屏；
+- 相同图标多次复用仅存在一份 `<symbol>` 定义，DOM 体积轻量；
+- 支持通过 `fill="currentColor"` / `stroke="currentColor"` 继承 CSS 文字颜色。
 
-1. 使用生成器将多张图片打包成一张雪碧图，并为其生成合适的 CSS。
-2. 每张图片都有相应的 CSS 类，该类定义了`background-image`、`background-position`和`background-size`属性。
-3. 使用图片时，将相应的类添加到你的元素中。
+### 2. 内联 SVG 组件（Inline SVG Component / Iconify）
 
-好处：
+在 React / Vue 项目中直接将图标编译为组件（如 `unplugin-icons`、Iconify 或 `@heroicons/react`）：
 
-- 减少加载多张图片的 HTTP 请求数（一张雪碧图只需要一个请求）。但是对于 HTTP2 而言，加载多张图片不再是问题。
-- 提前加载资源，防止在需要时才在开始下载引发的问题，比如只出现在`:hover`伪类中的图片，不会出现闪烁。
+- **优势**：天然支持 **Tree-shaking**——页面没用到的图标不会打进首屏包；多色图标与局部动画控制更灵活。
+- **取舍**：如果同一个图标在长列表（如 1000 行表格）中被重复渲染，直接内联大量 `<path>` 会增加 DOM 节点数，此时反而是 `<symbol>` + `<use>` 或纯 CSS Mask（`mask-image`）性能更优。
 
-参考
+## 选型小结
 
-- <https://css-tricks.com/css-sprites/>
-
-#### SVG 雪碧图
-
-
-01，原理和普通图片雪碧图一样。
-
-02，好处是不再需要为高清屏准备额外的2倍图。因为SVG与分辨率无关。
-
-03，实现方式：
-
-​    方式1：所有的图标使用`<symbol>`元素来定义在 SVG 代码中，并且隐藏它。然后使用`<use>`元素来通过`<symbol>` 的 `xlink:href="#id"`来引用它。
-
-​    方式2：用SVG的`viewbox`属性来指定显示SVG画布的区域，跟`background-position`原理差不多。
+- **现代项目不再建议手工维护位图 CSS Sprite**（仅在极端兼容或 Canvas 纹理图集 Sprite Sheet 游戏中仍有使用）。
+- **图标数量多且高频复用**：优先选择 **SVG `<symbol>` + `<use>`** 或 **CSS `mask-image` 单色图标**。
+- **图标按需加载、强 Tree-shaking**：选择 **编译期按需引入的 SVG 组件**。
