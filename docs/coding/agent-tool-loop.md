@@ -479,5 +479,5 @@ export async function runAgentLoop(
 
 ## 面试加分项（追问准备）
 
-- **流式前端如何与该循环配合**：将每轮的 `assistant` 文本增量与 `toolEvents` 状态变化（`pending` -> `awaiting_confirmation` -> `running` -> `completed`）通过 SSE 事件实时推送至客户端，参见[流式 AI 对话与 Agent Tool-Calling 前端架构](/system-design/#_5-流式-ai-对话与-agent-tool-calling-前端架构)。
+- **流式前端如何与该循环配合**：将每轮的 `assistant` 文本增量与 `toolEvents` 状态变化（`pending` -> `awaiting_confirmation` -> `running` -> `completed`）通过 SSE 事件实时推送至客户端，参见[流式 AI 对话与 Agent Tool-Calling 前端架构](/system-design/#streaming-agent-ui)。
 - **工具幂等性**：若 `mutating` 工具内部发起外部 API 写请求，还应像 [幂等 Webhook 处理器](/coding/webhook-idempotency) 一样为每次调用绑定唯一的 `toolCallId` 作为 `Idempotency-Key`，防止工具超时重试引发重复扣费或重复建单。

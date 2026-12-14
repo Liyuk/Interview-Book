@@ -1,62 +1,62 @@
 {
   "version": "2.0.0",
-  "totalItems": 284,
-  "totalPages": 39,
+  "totalItems": 316,
+  "totalPages": 42,
   "categories": [
     {
       "id": "basic",
       "label": "Web 与 JS 基础",
       "labelEn": "Web & JS Basics",
-      "count": 25,
+      "count": 29,
       "route": "/guide/basic"
     },
     {
       "id": "advanced",
       "label": "JS / TS 与浏览器",
       "labelEn": "JS, TS & Browser",
-      "count": 40,
+      "count": 43,
       "route": "/guide/advanced"
     },
     {
       "id": "framework",
       "label": "现代框架与运行时",
       "labelEn": "Frameworks & Runtimes",
-      "count": 31,
+      "count": 34,
       "route": "/guide/framework"
     },
     {
       "id": "backend-data",
       "label": "后端、API 与数据层",
       "labelEn": "Backend, API & Data",
-      "count": 29,
+      "count": 33,
       "route": "/guide/backend-data"
     },
     {
       "id": "engineering",
       "label": "工程化、云与运维",
       "labelEn": "Engineering & Cloud",
-      "count": 24,
+      "count": 27,
       "route": "/guide/engineering"
     },
     {
       "id": "ai-systems",
       "label": "AI 全栈与 Agent",
       "labelEn": "AI Systems & Agents",
-      "count": 28,
+      "count": 34,
       "route": "/guide/ai-systems"
     },
     {
       "id": "fde",
       "label": "FDE 驻场交付",
       "labelEn": "Forward Deployed (FDE)",
-      "count": 24,
+      "count": 27,
       "route": "/guide/fde"
     },
     {
       "id": "architecture",
       "label": "端到端架构",
       "labelEn": "Architecture",
-      "count": 14,
+      "count": 15,
       "route": "/guide/architecture"
     },
     {
@@ -77,14 +77,14 @@
       "id": "coding",
       "label": "实战机试与手写",
       "labelEn": "Coding & Debug Labs",
-      "count": 6,
+      "count": 9,
       "route": "/coding/"
     },
     {
       "id": "system-design",
       "label": "端到端系统设计",
       "labelEn": "System Design",
-      "count": 8,
+      "count": 10,
       "route": "/system-design/"
     },
     {
@@ -141,7 +141,7 @@
       "section": "HTML",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#html",
       "hasDeepDive": false
     },
     {
@@ -153,7 +153,7 @@
       "section": "HTML",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#html",
       "hasDeepDive": false
     },
     {
@@ -165,7 +165,19 @@
       "section": "HTML",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#html",
+      "hasDeepDive": false
+    },
+    {
+      "id": "basic-speculation-rules-api-script-type-sp-f20195da",
+      "title": "Speculation Rules API（<script type=\"speculationrules\">）如何声明原生 prefetch / prerender 预渲染规则？与传统 <link rel=\"prefetch\"> 在触发时机与副作用控制上有何取舍？",
+      "category": "basic",
+      "categoryLabel": "Web 与 JS 基础",
+      "categoryLabelEn": "Web & JS Basics",
+      "section": "HTML",
+      "difficulty": "basic",
+      "sourcePath": "docs/guide/basic.md",
+      "route": "/guide/basic#html",
       "hasDeepDive": false
     },
     {
@@ -177,7 +189,7 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -189,7 +201,7 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -201,7 +213,7 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -213,7 +225,7 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -225,7 +237,7 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -237,7 +249,31 @@
       "section": "CSS",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#css",
+      "hasDeepDive": false
+    },
+    {
+      "id": "basic-css-anchor-positioning-popover-api-s-190434fa",
+      "title": "CSS Anchor Positioning 与 Popover API、@scope 如何协同实现“零 JS 定位悬浮层 + 顶层避遮挡 + 组件级样式隔离”？",
+      "category": "basic",
+      "categoryLabel": "Web 与 JS 基础",
+      "categoryLabelEn": "Web & JS Basics",
+      "section": "CSS",
+      "difficulty": "basic",
+      "sourcePath": "docs/guide/basic.md",
+      "route": "/guide/basic#css",
+      "hasDeepDive": false
+    },
+    {
+      "id": "basic-view-transitions-api-document-startv-bb08ba70",
+      "title": "View Transitions API（同文档 document.startViewTransition 与跨文档 @view-transition）如何通过 view-transition-name 实现硬件合成级平滑转场与降级？",
+      "category": "basic",
+      "categoryLabel": "Web 与 JS 基础",
+      "categoryLabelEn": "Web & JS Basics",
+      "section": "CSS",
+      "difficulty": "basic",
+      "sourcePath": "docs/guide/basic.md",
+      "route": "/guide/basic#css",
       "hasDeepDive": false
     },
     {
@@ -273,7 +309,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -285,7 +321,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -297,7 +333,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -309,7 +345,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -321,7 +357,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -333,7 +369,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -345,7 +381,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -357,7 +393,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -369,7 +405,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -381,7 +417,7 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -393,7 +429,19 @@
       "section": "JavaScript & Web API",
       "difficulty": "basic",
       "sourcePath": "docs/guide/basic.md",
-      "route": "/guide/basic",
+      "route": "/guide/basic#js-web-api",
+      "hasDeepDive": false
+    },
+    {
+      "id": "basic-intersectionobserver-resizeobserver--3538bf06",
+      "title": "IntersectionObserver、ResizeObserver 与 MutationObserver 各自监听什么变更？相比高频 scroll / resize 事件在主线程性能上有何本质优势？",
+      "category": "basic",
+      "categoryLabel": "Web 与 JS 基础",
+      "categoryLabelEn": "Web & JS Basics",
+      "section": "JavaScript & Web API",
+      "difficulty": "basic",
+      "sourcePath": "docs/guide/basic.md",
+      "route": "/guide/basic#js-web-api",
       "hasDeepDive": false
     },
     {
@@ -405,7 +453,7 @@
       "section": "Browser & Rendering",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#browser-rendering",
       "hasDeepDive": false
     },
     {
@@ -453,7 +501,19 @@
       "section": "Browser & Rendering",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#browser-rendering",
+      "hasDeepDive": false
+    },
+    {
+      "id": "advanced-webgpu-webnn-transformers-js-onnx-ru-737101d9",
+      "title": "WebGPU 与 WebNN 在端侧图形计算及浏览器端小模型推理（Transformers.js / ONNX Runtime Web）中的 Compute Shader 管线、显存绑定与降级边界是什么？",
+      "category": "advanced",
+      "categoryLabel": "JS / TS 与浏览器",
+      "categoryLabelEn": "JS, TS & Browser",
+      "section": "Browser & Rendering",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/advanced.md",
+      "route": "/guide/advanced#browser-rendering",
       "hasDeepDive": false
     },
     {
@@ -537,7 +597,7 @@
       "section": "JavaScript 深度原理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#js-internals",
       "hasDeepDive": false
     },
     {
@@ -549,7 +609,7 @@
       "section": "JavaScript 深度原理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#js-internals",
       "hasDeepDive": false
     },
     {
@@ -561,7 +621,7 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -573,7 +633,7 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -585,7 +645,7 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -597,7 +657,7 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -609,7 +669,7 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -621,7 +681,19 @@
       "section": "TypeScript 类型系统",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#typescript",
+      "hasDeepDive": false
+    },
+    {
+      "id": "advanced-typescript-2026-isolateddeclarations-a3274d46",
+      "title": "TypeScript 2026 演进中，isolatedDeclarations 如何解锁并行 .d.ts 生成？原生 Go 编译器（tsgo / TypeScript 7 架构方向）如何重构大型 Monorepo 的类型检查与 IDE 响应性能？",
+      "category": "advanced",
+      "categoryLabel": "JS / TS 与浏览器",
+      "categoryLabelEn": "JS, TS & Browser",
+      "section": "TypeScript 类型系统",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/advanced.md",
+      "route": "/guide/advanced#typescript",
       "hasDeepDive": false
     },
     {
@@ -633,7 +705,7 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -657,7 +729,7 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -669,7 +741,7 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -681,7 +753,7 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -705,7 +777,7 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -717,7 +789,19 @@
       "section": "异步与运行时",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#async-runtime",
+      "hasDeepDive": false
+    },
+    {
+      "id": "advanced-opfs-origin-private-file-system-sqli-fbfdbc68",
+      "title": "OPFS（Origin Private File System）与浏览器端 SQLite / DuckDB WASM 在本地优先（Local-First）架构下如何工作？FileSystemSyncAccessHandle（Worker 同步句柄）与 IndexedDB 的吞吐及事务边界有何差异？",
+      "category": "advanced",
+      "categoryLabel": "JS / TS 与浏览器",
+      "categoryLabelEn": "JS, TS & Browser",
+      "section": "异步与运行时",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/advanced.md",
+      "route": "/guide/advanced#async-runtime",
       "hasDeepDive": false
     },
     {
@@ -729,7 +813,7 @@
       "section": "HTTP 与 Web 安全",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#http-security",
       "hasDeepDive": false
     },
     {
@@ -741,7 +825,7 @@
       "section": "HTTP 与 Web 安全",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#http-security",
       "hasDeepDive": false
     },
     {
@@ -753,7 +837,7 @@
       "section": "HTTP 与 Web 安全",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#http-security",
       "hasDeepDive": false
     },
     {
@@ -765,7 +849,7 @@
       "section": "HTTP 与 Web 安全",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#http-security",
       "hasDeepDive": false
     },
     {
@@ -777,7 +861,7 @@
       "section": "HTTP 与 Web 安全",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/advanced.md",
-      "route": "/guide/advanced",
+      "route": "/guide/advanced#http-security",
       "hasDeepDive": false
     },
     {
@@ -885,7 +969,7 @@
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -897,7 +981,7 @@
       "section": "React 18 / 19",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -909,7 +993,7 @@
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -921,7 +1005,7 @@
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -933,7 +1017,7 @@
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -945,19 +1029,31 @@
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
-      "id": "framework-react-diff-key-react-memo-usememo-re-20055b2c",
-      "title": "React Diff 算法的同级比较假设、列表 key 的作用，以及 React.memo / useMemo / React Compiler 的自动记忆化演进是什么？",
+      "id": "framework-react-diff-key-d76e1ea6",
+      "title": "React Diff 算法的同级比较假设、列表 key 的作用，以及双缓存协调过程中的节点复用边界是什么？",
       "category": "framework",
       "categoryLabel": "现代框架与运行时",
       "categoryLabelEn": "Frameworks & Runtimes",
       "section": "React 18 / 19",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#react",
+      "hasDeepDive": false
+    },
+    {
+      "id": "framework-react-19-use-actions-useactionstate--09d660d3",
+      "title": "React 19 如何通过 use()、Actions（useActionState、useOptimistic）与 React Compiler 编译期自动记忆化取代大量手写 useMemo/useCallback，其生效前提与逃生舱是什么？",
+      "category": "framework",
+      "categoryLabel": "现代框架与运行时",
+      "categoryLabelEn": "Frameworks & Runtimes",
+      "section": "React 18 / 19",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/framework.md",
+      "route": "/guide/framework#react",
       "hasDeepDive": false
     },
     {
@@ -969,7 +1065,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -981,7 +1077,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -993,7 +1089,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -1005,7 +1101,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -1017,7 +1113,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -1029,7 +1125,7 @@
       "section": "Vue 3",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#vue",
       "hasDeepDive": false
     },
     {
@@ -1041,7 +1137,7 @@
       "section": "现代元框架与渲染架构",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#meta-frameworks",
       "hasDeepDive": false
     },
     {
@@ -1053,7 +1149,7 @@
       "section": "现代元框架与渲染架构",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#meta-frameworks",
       "hasDeepDive": false
     },
     {
@@ -1065,7 +1161,19 @@
       "section": "现代元框架与渲染架构",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#meta-frameworks",
+      "hasDeepDive": false
+    },
+    {
+      "id": "framework-next-js-app-router-tanstack-start-as-137e234c",
+      "title": "Next.js（App Router）、TanStack Start 与 Astro Islands 在全栈同构、类型安全 Server Functions 与零 JS 孤岛架构之间如何划分选型边界？",
+      "category": "framework",
+      "categoryLabel": "现代框架与运行时",
+      "categoryLabelEn": "Frameworks & Runtimes",
+      "section": "现代元框架与渲染架构",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/framework.md",
+      "route": "/guide/framework#meta-frameworks",
       "hasDeepDive": false
     },
     {
@@ -1077,7 +1185,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1089,7 +1197,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1101,7 +1209,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1113,7 +1221,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1125,7 +1233,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1137,7 +1245,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1149,7 +1257,7 @@
       "section": "Wheel",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#wheel",
       "hasDeepDive": false
     },
     {
@@ -1161,7 +1269,7 @@
       "section": "Node.js 与 Edge Runtime",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#node-edge",
       "hasDeepDive": false
     },
     {
@@ -1173,7 +1281,7 @@
       "section": "Node.js 与 Edge Runtime",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#node-edge",
       "hasDeepDive": false
     },
     {
@@ -1185,7 +1293,7 @@
       "section": "Node.js 与 Edge Runtime",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#node-edge",
       "hasDeepDive": false
     },
     {
@@ -1197,7 +1305,7 @@
       "section": "Node.js 与 Edge Runtime",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#node-edge",
       "hasDeepDive": false
     },
     {
@@ -1209,7 +1317,19 @@
       "section": "Node.js 与 Edge Runtime",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#node-edge",
+      "hasDeepDive": false
+    },
+    {
+      "id": "framework-node-js-24-typescript-type-stripping-dbd074ee",
+      "title": "Node.js 24 原生 TypeScript 执行（Type Stripping）与内置 node:sqlite、node:test 在无构建脚手架脚本、CLI 与轻量边缘/本地持久化中的能力与限制是什么？",
+      "category": "framework",
+      "categoryLabel": "现代框架与运行时",
+      "categoryLabelEn": "Frameworks & Runtimes",
+      "section": "Node.js 与 Edge Runtime",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/framework.md",
+      "route": "/guide/framework#node-edge",
       "hasDeepDive": false
     },
     {
@@ -1221,7 +1341,7 @@
       "section": "跨端与浏览器新能力",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#cross-platform",
       "hasDeepDive": false
     },
     {
@@ -1233,7 +1353,7 @@
       "section": "跨端与浏览器新能力",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#cross-platform",
       "hasDeepDive": false
     },
     {
@@ -1245,7 +1365,7 @@
       "section": "跨端与浏览器新能力",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/framework.md",
-      "route": "/guide/framework",
+      "route": "/guide/framework#cross-platform",
       "hasDeepDive": false
     },
     {
@@ -1257,7 +1377,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1269,7 +1389,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1281,7 +1401,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1293,7 +1413,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1305,7 +1425,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1317,7 +1437,7 @@
       "section": "API 契约与通信协议",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#api-contracts",
       "hasDeepDive": false
     },
     {
@@ -1329,7 +1449,7 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1341,7 +1461,19 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
+      "hasDeepDive": false
+    },
+    {
+      "id": "backend-data-passkeys-webauthn-fido2-oauth-2-1-dp-2a15cd92",
+      "title": "Passkeys / WebAuthn（FIDO2 无密码凭证）与 OAuth 2.1（如 DPoP / mTLS 发送方约束令牌）如何协同实现防钓鱼认证与 Token 防劫持？",
+      "category": "backend-data",
+      "categoryLabel": "后端、API 与数据层",
+      "categoryLabelEn": "Backend, API & Data",
+      "section": "身份认证、授权与多租户安全",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/backend-data.md",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1353,7 +1485,7 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1365,7 +1497,7 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1377,7 +1509,7 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1389,7 +1521,7 @@
       "section": "身份认证、授权与多租户安全",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#auth-multi-tenant",
       "hasDeepDive": false
     },
     {
@@ -1401,7 +1533,7 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
     },
     {
@@ -1413,7 +1545,7 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
     },
     {
@@ -1425,7 +1557,7 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
     },
     {
@@ -1437,7 +1569,7 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
     },
     {
@@ -1449,7 +1581,7 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
     },
     {
@@ -1461,8 +1593,32 @@
       "section": "数据库建模、事务与零停机迁移",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#database-migrations",
       "hasDeepDive": false
+    },
+    {
+      "id": "backend-data-postgresql-unified-stack-oltp-jsonb--b94016d9",
+      "title": "PostgreSQL Unified Stack（单库统一承接 OLTP + JSONB + pgvector + SKIP LOCKED 队列 + RLS）的工程甜点是什么？数据规模与查询模式达到什么阈值时必须拆出 DuckDB / ClickHouse / 专用 Kafka？",
+      "category": "backend-data",
+      "categoryLabel": "后端、API 与数据层",
+      "categoryLabelEn": "Backend, API & Data",
+      "section": "数据库建模、事务与零停机迁移",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/backend-data.md",
+      "route": "/guide/backend-data#database-migrations",
+      "hasDeepDive": false
+    },
+    {
+      "id": "backend-data-local-first-sync-engines-zero-electr-43eef8db",
+      "title": "Local-First Sync Engines（Zero / ElectricSQL / PowerSync） 如何实现客户端增量同步、乐观变更写入与服务端权威权限/冲突校对？",
+      "category": "backend-data",
+      "categoryLabel": "后端、API 与数据层",
+      "categoryLabelEn": "Backend, API & Data",
+      "section": "数据库建模、事务与零停机迁移",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/backend-data.md",
+      "route": "/system-design/#local-first-sync",
+      "hasDeepDive": true
     },
     {
       "id": "backend-data-cache-aside-write-through-write-behi-198a63fc",
@@ -1473,7 +1629,7 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
     },
     {
@@ -1485,7 +1641,7 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
     },
     {
@@ -1497,7 +1653,7 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
     },
     {
@@ -1509,7 +1665,7 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
     },
     {
@@ -1521,8 +1677,20 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
+    },
+    {
+      "id": "backend-data-saga-durable-execution-temporal-clou-ce9ceaca",
+      "title": "全栈/分布式机试：持久化工作流引擎与 Saga 补偿状态机（Durable Execution）：Temporal / Cloudflare Workflows / Restate 基于事件历史的确定性 Replay 与「Queue + Cron + 状态表」的本质区别与适用边界是什么？",
+      "category": "backend-data",
+      "categoryLabel": "后端、API 与数据层",
+      "categoryLabelEn": "Backend, API & Data",
+      "section": "缓存、队列与异步一致性",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/backend-data.md",
+      "route": "/coding/durable-workflow",
+      "hasDeepDive": true
     },
     {
       "id": "backend-data-redis-zset-mq-2882c316",
@@ -1533,7 +1701,7 @@
       "section": "缓存、队列与异步一致性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#cache-queues",
       "hasDeepDive": false
     },
     {
@@ -1545,7 +1713,7 @@
       "section": "高并发防护与服务韧性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#resilience-concurrency",
       "hasDeepDive": false
     },
     {
@@ -1557,7 +1725,7 @@
       "section": "高并发防护与服务韧性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#resilience-concurrency",
       "hasDeepDive": false
     },
     {
@@ -1569,7 +1737,7 @@
       "section": "高并发防护与服务韧性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#resilience-concurrency",
       "hasDeepDive": false
     },
     {
@@ -1581,7 +1749,7 @@
       "section": "高并发防护与服务韧性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#resilience-concurrency",
       "hasDeepDive": false
     },
     {
@@ -1593,7 +1761,7 @@
       "section": "高并发防护与服务韧性",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/backend-data.md",
-      "route": "/guide/backend-data",
+      "route": "/guide/backend-data#resilience-concurrency",
       "hasDeepDive": false
     },
     {
@@ -1605,7 +1773,7 @@
       "section": "构建工具与模块打包",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#build-bundlers",
       "hasDeepDive": false
     },
     {
@@ -1617,7 +1785,7 @@
       "section": "构建工具与模块打包",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#build-bundlers",
       "hasDeepDive": false
     },
     {
@@ -1629,7 +1797,7 @@
       "section": "构建工具与模块打包",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#build-bundlers",
       "hasDeepDive": false
     },
     {
@@ -1641,7 +1809,19 @@
       "section": "构建工具与模块打包",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#build-bundlers",
+      "hasDeepDive": false
+    },
+    {
+      "id": "engineering-vite-rolldown-rust-esbuild-rollup-mo-f3ce8f77",
+      "title": "Vite / Rolldown 统一 Rust 工具链如何消除开发态 esbuild 与生产态 Rollup 的行为差异？Module Federation 2.0 在多团队微前端共享依赖与运行时契约校验上有何演进？",
+      "category": "engineering",
+      "categoryLabel": "工程化、云与运维",
+      "categoryLabelEn": "Engineering & Cloud",
+      "section": "构建工具与模块打包",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/engineering.md",
+      "route": "/guide/engineering#build-bundlers",
       "hasDeepDive": false
     },
     {
@@ -1653,7 +1833,7 @@
       "section": "Monorepo 与依赖管理",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#monorepo-deps",
       "hasDeepDive": false
     },
     {
@@ -1665,7 +1845,19 @@
       "section": "Monorepo 与依赖管理",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#monorepo-deps",
+      "hasDeepDive": false
+    },
+    {
+      "id": "engineering-lockfile-cyclonedx-spdx-sbom-npm-ci--6c5a4c21",
+      "title": "前端与全栈供应链安全如何落地（Lockfile 完整性校验、CycloneDX/SPDX SBOM、npm 最小权限 CI 与 OIDC Trusted Publishing、以及 postinstall 恶意脚本防护）？",
+      "category": "engineering",
+      "categoryLabel": "工程化、云与运维",
+      "categoryLabelEn": "Engineering & Cloud",
+      "section": "Monorepo 与依赖管理",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/engineering.md",
+      "route": "/guide/engineering#monorepo-deps",
       "hasDeepDive": false
     },
     {
@@ -1677,7 +1869,7 @@
       "section": "自动化测试与静态门禁",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#testing-gates",
       "hasDeepDive": false
     },
     {
@@ -1689,7 +1881,7 @@
       "section": "自动化测试与静态门禁",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#testing-gates",
       "hasDeepDive": false
     },
     {
@@ -1701,7 +1893,7 @@
       "section": "自动化测试与静态门禁",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#testing-gates",
       "hasDeepDive": false
     },
     {
@@ -1713,7 +1905,7 @@
       "section": "前端可观测性与性能度量",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#observability-perf",
       "hasDeepDive": false
     },
     {
@@ -1725,7 +1917,7 @@
       "section": "前端可观测性与性能度量",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#observability-perf",
       "hasDeepDive": false
     },
     {
@@ -1737,7 +1929,7 @@
       "section": "前端可观测性与性能度量",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#observability-perf",
       "hasDeepDive": false
     },
     {
@@ -1749,7 +1941,19 @@
       "section": "前端可观测性与性能度量",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#observability-perf",
+      "hasDeepDive": false
+    },
+    {
+      "id": "engineering-opentelemetry-w3c-traceparent-web-ru-8ef934b0",
+      "title": "OpenTelemetry 全栈可观测性如何通过 W3C traceparent 将浏览器 Web RUM（INP/LCP/CLS）与后端分布式 Trace 串联，并结合 GenAI 语义规范（Token 用量、TTFT/TPOT 延迟）统一观测 AI 流式体验？",
+      "category": "engineering",
+      "categoryLabel": "工程化、云与运维",
+      "categoryLabelEn": "Engineering & Cloud",
+      "section": "前端可观测性与性能度量",
+      "difficulty": "intermediate",
+      "sourcePath": "docs/guide/engineering.md",
+      "route": "/guide/engineering#observability-perf",
       "hasDeepDive": false
     },
     {
@@ -1761,7 +1965,7 @@
       "section": "无障碍与国际化",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#a11y-i18n",
       "hasDeepDive": false
     },
     {
@@ -1773,7 +1977,7 @@
       "section": "无障碍与国际化",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#a11y-i18n",
       "hasDeepDive": false
     },
     {
@@ -1785,7 +1989,7 @@
       "section": "无障碍与国际化",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#a11y-i18n",
       "hasDeepDive": false
     },
     {
@@ -1797,7 +2001,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1809,7 +2013,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1821,7 +2025,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1833,7 +2037,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1845,7 +2049,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1857,7 +2061,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1869,7 +2073,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1881,7 +2085,7 @@
       "section": "容器、边缘部署与生产运维",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/engineering.md",
-      "route": "/guide/engineering",
+      "route": "/guide/engineering#containers-cloud-ops",
       "hasDeepDive": false
     },
     {
@@ -1893,7 +2097,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1905,7 +2109,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1917,7 +2121,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1929,7 +2133,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1941,7 +2145,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1953,7 +2157,7 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1965,7 +2169,19 @@
       "section": "流式交互与 Agentic UI",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
+      "hasDeepDive": false
+    },
+    {
+      "id": "ai-systems-realtime-voice-multimodal-webrtc-bar-174a53b9",
+      "title": "Realtime Voice 与 Multimodal WebRTC 交互中，如何实现低延迟双向音视频会话打断（Barge-in）、服务端 VAD（语音活动检测）与客户端播放缓冲区状态同步？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "流式交互与 Agentic UI",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/guide/ai-systems#streaming-agentic-ui",
       "hasDeepDive": false
     },
     {
@@ -1977,7 +2193,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -1989,8 +2205,20 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
+    },
+    {
+      "id": "ai-systems-ai-bm25-rrf-acl-eval-bm25-dense-rrf--adb9ead4",
+      "title": "AI 工程机试：BM25 + 向量 RRF 混合检索、ACL 过滤与 Eval 评分器：如何在可运行检索管线中实现 BM25 + Dense 向量 RRF 融合、Pre-filtering ACL 权限校验与 Recall@K / MRR 评分？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "RAG、混合检索与上下文工程",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/coding/hybrid-rag-eval",
+      "hasDeepDive": true
     },
     {
       "id": "ai-systems-pre-filtering-acl-f3f52bb1",
@@ -2001,7 +2229,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -2013,7 +2241,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -2025,7 +2253,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -2037,7 +2265,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -2049,7 +2277,7 @@
       "section": "RAG、混合检索与上下文工程",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#rag-context",
       "hasDeepDive": false
     },
     {
@@ -2065,6 +2293,30 @@
       "hasDeepDive": true
     },
     {
+      "id": "ai-systems-mcp-model-context-protocol-agent-ski-cb6bb0a7",
+      "title": "MCP（Model Context Protocol）与 Agent Skills / Tool Search 如何通过按需发现工具定义与渐进式加载控制 Context 膨胀？远程 MCP 鉴权（OAuth 2.1）与跨服务器状态边界如何划定？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "Agent 编排、工具调用与容错",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/guide/ai-systems#agent-orchestration",
+      "hasDeepDive": false
+    },
+    {
+      "id": "ai-systems-coding-agent-harness-git-worktree-mi-e3640d68",
+      "title": "Coding Agent Harness 与沙箱执行架构：如何结合 Git Worktree / MicroVM 隔离、Subagent 上下文隔离（仅回传摘要与证据）以及「概率模型产出 + 确定性编译器/单测/审计门禁」构建可靠验证闭环？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "Agent 编排、工具调用与容错",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/system-design/#coding-agent-harness",
+      "hasDeepDive": true
+    },
+    {
       "id": "ai-systems-structured-outputs-json-schema-zod-s-410b98c3",
       "title": "Structured Outputs（受限解码 JSON Schema）与服务端/客户端 Zod 校验如何消除模型格式幻觉并处理 Schema 解析重试？",
       "category": "ai-systems",
@@ -2073,7 +2325,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2085,7 +2337,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2097,7 +2349,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2109,7 +2361,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2121,7 +2373,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2133,7 +2385,7 @@
       "section": "Agent 编排、工具调用与容错",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#agent-orchestration",
       "hasDeepDive": false
     },
     {
@@ -2145,7 +2397,7 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
@@ -2157,7 +2409,7 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
@@ -2169,8 +2421,20 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
+    },
+    {
+      "id": "ai-systems-2026-agent-mcp-mcp-tool-poisoning-ru-663b58db",
+      "title": "2026 Agent 安全机试：MCP 工具注册表与沙箱权限门禁：如何防范 MCP 工具元数据投毒（Tool Poisoning）、版本篡改（Rug-Pull，工具定义 Hash 固定）与 Confused Deputy 越权代理攻击？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "Eval 评测、安全与成本治理",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/coding/mcp-sandbox-guard",
+      "hasDeepDive": true
     },
     {
       "id": "ai-systems-pii-zero-data-retention-df1ff8ea",
@@ -2181,7 +2445,7 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
@@ -2193,19 +2457,31 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
-      "id": "ai-systems-prompt-caching-8c14d698",
-      "title": "如何通过 Prompt Caching（前缀缓存结构设计）、语义缓存、上下文裁剪与大小模型分层路由系统性降低推理成本？",
+      "id": "ai-systems-prompt-prefix-caching-system-prompt--2701fc31",
+      "title": "Prompt Prefix Caching 与上下文稳定性工程中，如何排列 System Prompt、工具定义与对话前缀（稳定静态段前置、动态时间戳/随机状态后置）以最大化 KV Cache 命中率、降低 TTFT 与推理成本？",
       "category": "ai-systems",
       "categoryLabel": "AI 全栈与 Agent",
       "categoryLabelEn": "AI Systems & Agents",
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
+      "hasDeepDive": false
+    },
+    {
+      "id": "ai-systems-b807e624",
+      "title": "如何通过语义缓存、上下文裁剪与大小模型分层路由系统性降低推理成本？",
+      "category": "ai-systems",
+      "categoryLabel": "AI 全栈与 Agent",
+      "categoryLabelEn": "AI Systems & Agents",
+      "section": "Eval 评测、安全与成本治理",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/ai-systems.md",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
@@ -2217,7 +2493,7 @@
       "section": "Eval 评测、安全与成本治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/ai-systems.md",
-      "route": "/guide/ai-systems",
+      "route": "/guide/ai-systems#eval-safety-cost",
       "hasDeepDive": false
     },
     {
@@ -2241,7 +2517,7 @@
       "section": "企业集成与脏数据治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#enterprise-integration",
       "hasDeepDive": false
     },
     {
@@ -2253,7 +2529,7 @@
       "section": "企业集成与脏数据治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#enterprise-integration",
       "hasDeepDive": false
     },
     {
@@ -2265,7 +2541,7 @@
       "section": "企业集成与脏数据治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#enterprise-integration",
       "hasDeepDive": false
     },
     {
@@ -2277,7 +2553,19 @@
       "section": "企业集成与脏数据治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#enterprise-integration",
+      "hasDeepDive": false
+    },
+    {
+      "id": "fde-air-gapped-vpc-byok-zero-data-retent-9980f69e",
+      "title": "Air-Gapped 私有化部署、VPC 隔离、客户自带密钥（BYOK）与 Zero Data Retention（零数据留存）场景下，如何设计金融、制造、医疗强监管客户现场的 AI 推理网关与密钥隔离边界？",
+      "category": "fde",
+      "categoryLabel": "FDE 驻场交付",
+      "categoryLabelEn": "Forward Deployed (FDE)",
+      "section": "企业集成与脏数据治理",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/fde.md",
+      "route": "/guide/fde#enterprise-integration",
       "hasDeepDive": false
     },
     {
@@ -2289,7 +2577,7 @@
       "section": "企业集成与脏数据治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#enterprise-integration",
       "hasDeepDive": false
     },
     {
@@ -2301,7 +2589,7 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
     },
     {
@@ -2313,7 +2601,7 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
     },
     {
@@ -2325,8 +2613,32 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
+    },
+    {
+      "id": "fde-enterprise-ai-llm-vlm-0-00-e7946bb3",
+      "title": "Enterprise AI 双层防幻觉落地范式：如何将非结构化抽取（LLM / VLM）与确定性业务规则及财务 $0.00 对账门禁分离，把准确率不可控的概率模型封装为可审计的企业交付件？",
+      "category": "fde",
+      "categoryLabel": "FDE 驻场交付",
+      "categoryLabelEn": "Forward Deployed (FDE)",
+      "section": "0→1 快速原型与交付止损",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/fde.md",
+      "route": "/coding/durable-workflow",
+      "hasDeepDive": true
+    },
+    {
+      "id": "fde-1-golden-eval-50-200-8cb72196",
+      "title": "客户现场 1 周冷启动 Golden Eval 集：如何从客户历史工单、邮件或原始单据抽样构建 50–200 条黄金测试集并设定可量化的上线准确率门禁？",
+      "category": "fde",
+      "categoryLabel": "FDE 驻场交付",
+      "categoryLabelEn": "Forward Deployed (FDE)",
+      "section": "0→1 快速原型与交付止损",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/fde.md",
+      "route": "/coding/hybrid-rag-eval",
+      "hasDeepDive": true
     },
     {
       "id": "fde-1a8c9c64",
@@ -2337,7 +2649,7 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
     },
     {
@@ -2349,7 +2661,7 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
     },
     {
@@ -2361,7 +2673,7 @@
       "section": "0→1 快速原型与交付止损",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#prototyping-stop-loss",
       "hasDeepDive": false
     },
     {
@@ -2373,7 +2685,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2385,7 +2697,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2397,7 +2709,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2409,7 +2721,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2421,7 +2733,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2433,7 +2745,7 @@
       "section": "从客户定制到通用产品抽象",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#product-abstraction",
       "hasDeepDive": false
     },
     {
@@ -2457,7 +2769,7 @@
       "section": "现场排障（Live Debugging）与事故复盘",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#live-debugging-postmortem",
       "hasDeepDive": false
     },
     {
@@ -2469,7 +2781,7 @@
       "section": "现场排障（Live Debugging）与事故复盘",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#live-debugging-postmortem",
       "hasDeepDive": false
     },
     {
@@ -2481,7 +2793,7 @@
       "section": "现场排障（Live Debugging）与事故复盘",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#live-debugging-postmortem",
       "hasDeepDive": false
     },
     {
@@ -2493,7 +2805,7 @@
       "section": "现场排障（Live Debugging）与事故复盘",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#live-debugging-postmortem",
       "hasDeepDive": false
     },
     {
@@ -2505,7 +2817,7 @@
       "section": "现场排障（Live Debugging）与事故复盘",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/fde.md",
-      "route": "/guide/fde",
+      "route": "/guide/fde#live-debugging-postmortem",
       "hasDeepDive": false
     },
     {
@@ -2517,7 +2829,7 @@
       "section": "领域边界与模块化分层",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#arch-boundaries",
       "hasDeepDive": false
     },
     {
@@ -2529,7 +2841,7 @@
       "section": "领域边界与模块化分层",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#arch-boundaries",
       "hasDeepDive": false
     },
     {
@@ -2541,7 +2853,19 @@
       "section": "领域边界与模块化分层",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#arch-boundaries",
+      "hasDeepDive": false
+    },
+    {
+      "id": "architecture-modular-monolith-microservices-bff-e-242139c0",
+      "title": "模块化单体（Modular Monolith）、微服务（Microservices）与 BFF / Edge 分层架构在不同团队规模、变更频率与一致性能耗要求下如何做边界取舍？",
+      "category": "architecture",
+      "categoryLabel": "端到端架构",
+      "categoryLabelEn": "Architecture",
+      "section": "领域边界与模块化分层",
+      "difficulty": "advanced",
+      "sourcePath": "docs/guide/architecture.md",
+      "route": "/guide/architecture#arch-boundaries",
       "hasDeepDive": false
     },
     {
@@ -2553,7 +2877,7 @@
       "section": "Design System 与资产治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#design-system",
       "hasDeepDive": false
     },
     {
@@ -2565,7 +2889,7 @@
       "section": "Design System 与资产治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#design-system",
       "hasDeepDive": false
     },
     {
@@ -2577,7 +2901,7 @@
       "section": "Design System 与资产治理",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#design-system",
       "hasDeepDive": false
     },
     {
@@ -2589,7 +2913,7 @@
       "section": "微前端与大型应用拆分",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#micro-frontends",
       "hasDeepDive": false
     },
     {
@@ -2601,7 +2925,7 @@
       "section": "微前端与大型应用拆分",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#micro-frontends",
       "hasDeepDive": false
     },
     {
@@ -2613,7 +2937,7 @@
       "section": "微前端与大型应用拆分",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#micro-frontends",
       "hasDeepDive": false
     },
     {
@@ -2625,7 +2949,7 @@
       "section": "性能预算与可观测性体系",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#end-to-end-tradeoffs",
       "hasDeepDive": false
     },
     {
@@ -2637,7 +2961,7 @@
       "section": "性能预算与可观测性体系",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#end-to-end-tradeoffs",
       "hasDeepDive": false
     },
     {
@@ -2649,7 +2973,7 @@
       "section": "性能预算与可观测性体系",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#end-to-end-tradeoffs",
       "hasDeepDive": false
     },
     {
@@ -2661,7 +2985,7 @@
       "section": "延伸阅读",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#further-reading",
       "hasDeepDive": false
     },
     {
@@ -2673,7 +2997,7 @@
       "section": "延伸阅读",
       "difficulty": "advanced",
       "sourcePath": "docs/guide/architecture.md",
-      "route": "/guide/architecture",
+      "route": "/guide/architecture#further-reading",
       "hasDeepDive": false
     },
     {
@@ -2685,7 +3009,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2697,7 +3021,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2709,7 +3033,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2721,7 +3045,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2733,7 +3057,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2745,7 +3069,7 @@
       "section": "Operating System",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#os",
       "hasDeepDive": false
     },
     {
@@ -2757,7 +3081,7 @@
       "section": "Computer Organization",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#computer-org",
       "hasDeepDive": false
     },
     {
@@ -2769,7 +3093,7 @@
       "section": "Computer Organization",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#computer-org",
       "hasDeepDive": false
     },
     {
@@ -2781,7 +3105,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2793,7 +3117,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2805,7 +3129,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2817,7 +3141,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2829,7 +3153,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2841,7 +3165,7 @@
       "section": "Network",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#network",
       "hasDeepDive": false
     },
     {
@@ -2853,7 +3177,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2865,7 +3189,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2877,7 +3201,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2889,7 +3213,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2901,7 +3225,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2913,7 +3237,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2925,7 +3249,7 @@
       "section": "Algorithm",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#algorithm",
       "hasDeepDive": false
     },
     {
@@ -2937,7 +3261,7 @@
       "section": "Compilers",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#compilers",
       "hasDeepDive": false
     },
     {
@@ -2949,7 +3273,7 @@
       "section": "Compilers",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#compilers",
       "hasDeepDive": false
     },
     {
@@ -2961,7 +3285,7 @@
       "section": "Compilers",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#compilers",
       "hasDeepDive": false
     },
     {
@@ -2973,7 +3297,7 @@
       "section": "Compilers",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#compilers",
       "hasDeepDive": false
     },
     {
@@ -2985,7 +3309,7 @@
       "section": "Compilers",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#compilers",
       "hasDeepDive": false
     },
     {
@@ -2997,7 +3321,7 @@
       "section": "Distributed Systems & Storage Theory",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#distributed-storage",
       "hasDeepDive": false
     },
     {
@@ -3009,7 +3333,7 @@
       "section": "Distributed Systems & Storage Theory",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#distributed-storage",
       "hasDeepDive": false
     },
     {
@@ -3021,7 +3345,7 @@
       "section": "Distributed Systems & Storage Theory",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#distributed-storage",
       "hasDeepDive": false
     },
     {
@@ -3033,7 +3357,7 @@
       "section": "Distributed Systems & Storage Theory",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#distributed-storage",
       "hasDeepDive": false
     },
     {
@@ -3045,7 +3369,7 @@
       "section": "Distributed Systems & Storage Theory",
       "difficulty": "intermediate",
       "sourcePath": "docs/guide/foundation.md",
-      "route": "/guide/foundation",
+      "route": "/guide/foundation#distributed-storage",
       "hasDeepDive": false
     },
     {
@@ -3097,6 +3421,18 @@
       "hasDeepDive": true
     },
     {
+      "id": "coding-durable-workflow",
+      "title": "全栈/分布式机试：持久化工作流引擎与 Saga 补偿状态机",
+      "category": "coding",
+      "categoryLabel": "实战机试与手写",
+      "categoryLabelEn": "Coding & Debug Labs",
+      "section": "Coding Challenges",
+      "difficulty": "advanced",
+      "sourcePath": "docs/coding/durable-workflow.md",
+      "route": "/coding/durable-workflow",
+      "hasDeepDive": true
+    },
+    {
       "id": "coding-file-manager",
       "title": "前端机试：内存文件管理系统",
       "category": "coding",
@@ -3109,6 +3445,18 @@
       "hasDeepDive": true
     },
     {
+      "id": "coding-hybrid-rag-eval",
+      "title": "AI 工程机试：BM25 + 向量 RRF 混合检索、ACL 过滤与 Eval 评分器",
+      "category": "coding",
+      "categoryLabel": "实战机试与手写",
+      "categoryLabelEn": "Coding & Debug Labs",
+      "section": "Coding Challenges",
+      "difficulty": "advanced",
+      "sourcePath": "docs/coding/hybrid-rag-eval.md",
+      "route": "/coding/hybrid-rag-eval",
+      "hasDeepDive": true
+    },
+    {
       "id": "coding-live-debugging",
       "title": "FDE 现场排障：全链路故障定位与止血实战",
       "category": "coding",
@@ -3118,6 +3466,18 @@
       "difficulty": "advanced",
       "sourcePath": "docs/coding/live-debugging.md",
       "route": "/coding/live-debugging",
+      "hasDeepDive": true
+    },
+    {
+      "id": "coding-mcp-sandbox-guard",
+      "title": "2026 Agent 安全机试：MCP 工具注册表与沙箱权限门禁",
+      "category": "coding",
+      "categoryLabel": "实战机试与手写",
+      "categoryLabelEn": "Coding & Debug Labs",
+      "section": "Coding Challenges",
+      "difficulty": "advanced",
+      "sourcePath": "docs/coding/mcp-sandbox-guard.md",
+      "route": "/coding/mcp-sandbox-guard",
       "hasDeepDive": true
     },
     {
@@ -3153,7 +3513,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#design-system",
       "hasDeepDive": true
     },
     {
@@ -3165,7 +3525,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#virtual-table",
       "hasDeepDive": true
     },
     {
@@ -3177,7 +3537,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#chunked-upload",
       "hasDeepDive": true
     },
     {
@@ -3189,7 +3549,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#collaborative-editor",
       "hasDeepDive": true
     },
     {
@@ -3201,7 +3561,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#streaming-agent-ui",
       "hasDeepDive": true
     },
     {
@@ -3213,7 +3573,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#webhook-platform",
       "hasDeepDive": true
     },
     {
@@ -3225,7 +3585,7 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#enterprise-rag",
       "hasDeepDive": true
     },
     {
@@ -3237,7 +3597,31 @@
       "section": "System Design",
       "difficulty": "advanced",
       "sourcePath": "docs/system-design/index.md",
-      "route": "/system-design/",
+      "route": "/system-design/#fde-integration-gateway",
+      "hasDeepDive": true
+    },
+    {
+      "id": "system-design-coding-agent-ci-ai-harness-09ffe4da",
+      "title": "Coding Agent 沙箱执行与 CI 验证闭环平台（AI Harness）",
+      "category": "system-design",
+      "categoryLabel": "端到端系统设计",
+      "categoryLabelEn": "System Design",
+      "section": "System Design",
+      "difficulty": "advanced",
+      "sourcePath": "docs/system-design/index.md",
+      "route": "/system-design/#coding-agent-harness",
+      "hasDeepDive": true
+    },
+    {
+      "id": "system-design-local-first-23c93f65",
+      "title": "Local-First 离线优先协作应用与同步引擎",
+      "category": "system-design",
+      "categoryLabel": "端到端系统设计",
+      "categoryLabelEn": "System Design",
+      "section": "System Design",
+      "difficulty": "advanced",
+      "sourcePath": "docs/system-design/index.md",
+      "route": "/system-design/#local-first-sync",
       "hasDeepDive": true
     },
     {

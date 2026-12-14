@@ -30,9 +30,9 @@ section: System Design
 
 ---
 
-## 八大高频端到端系统设计深挖
+## 十大高频端到端系统设计深挖
 
-### 1. 企业级组件库与 Design System
+### 1. 企业级组件库与 Design System {#design-system}
 
 面向多条业务线、同时支持多主题与暗色模式（Dark Mode）、兼顾 React/Vue 生态或单框架长期演进的企业级 UI 基础设施。
 
@@ -55,7 +55,7 @@ section: System Design
 
 ---
 
-### 2. 十万级数据虚拟滚动与高性能表格
+### 2. 十万级数据虚拟滚动与高性能表格 {#virtual-table}
 
 当需要在一个后台表格或日志流中渲染 100,000+ 行（且包含动态行高、横向固定列、单元格内联编辑与过滤排序）时，直接渲染全量 DOM 会瞬间触发内存溢出与主线程卡死。
 
@@ -76,7 +76,7 @@ section: System Design
 
 ---
 
-### 3. 大文件分片上传与断点续传
+### 3. 大文件分片上传与断点续传 {#chunked-upload}
 
 面向 2GB~50GB 视频、镜像或模型文件上传场景，要求支持秒传、暂停/恢复、刷新页面后断点续传、弱网自动重试与限流调度。
 
@@ -96,7 +96,7 @@ section: System Design
 
 ---
 
-### 4. 富文本 / 多人实时协同编辑状态模型
+### 4. 富文本 / 多人实时协同编辑状态模型 {#collaborative-editor}
 
 在线文档（如 Notion / 飞书文档）需要解决复杂块级嵌套、输入法组合输入（IME Composition）、撤销重做（Undo/Redo）以及多端并发编辑冲突合并。
 
@@ -117,7 +117,7 @@ section: System Design
 
 ---
 
-### 5. 流式 AI 对话与 Agent Tool-Calling 前端架构
+### 5. 流式 AI 对话与 Agent Tool-Calling 前端架构 {#streaming-agent-ui}
 
 现代 AI 应用不再是一问一答的普通接口请求，而是**长连接流式输出、多轮工具调用状态机、结构化渲染与人类确认（Human-in-the-Loop）**的复合交互系统。
 
@@ -138,14 +138,14 @@ section: System Design
 
 ---
 
-### 6. 多租户 Webhook 投递与事件对账平台（Full-Stack / FDE）
+### 6. 多租户 Webhook 投递与事件对账平台（Full-Stack / FDE） {#webhook-platform}
 
 SaaS 与 B2B 平台需要向成千上万个客户终端可靠投递业务事件（如订单支付、模型微调完成、工单变更），同时防止慢客户拖垮全局队列、防范 SSRF 攻击，并保证客户侧可自查重放与账本对账。
 
 <AnswerReveal title="查看端到端投递、隔离与对账清单">
 
 - **Transactional Outbox 保证业务与事件原子提交**
-  - 业务数据变更与 `outbox_events` 写入必须在同一个本地数据库事务中完成，避免“业务写库成功但发 MQ 失败”的静默丢事件问题；由独立的 CDC / Relay 轮询发布至消息队列。
+  - 业务数据变更与 `outbox_events` 写入必须在同一个本地数据库事务中完成，避免“业务写库成功但发 MQ 失败”的静默丢事件问题；由独立的 CDC / Relay 轮询发布至消息队列，长链路编排可结合[持久化工作流引擎与 Saga 补偿](/coding/durable-workflow)。
 - **多租户隔离与“吵闹邻居（Noisy Neighbor）”防护**
   - 不能所有租户共享一条无隔离 FIFO 队列，否则某个客户接收端超时 `10s` 会堵塞其他所有客户事件；需采用 **Per-Tenant 虚拟分片队列 / 有界并发信号量 + 租户级熔断器（Circuit Breaker）**，连续失败 N 次自动降级进指数退避重试队列，最终进入 DLQ（死信队列）等待人工/自动重放。
 - **出站安全（SSRF 防护）与签名轮换**
@@ -158,7 +158,7 @@ SaaS 与 B2B 平台需要向成千上万个客户终端可靠投递业务事件�
 
 ---
 
-### 7. 企业级权限感知 RAG 知识库与评测系统（AI Systems）
+### 7. 企业级权限感知 RAG 知识库与评测系统（AI Systems） {#enterprise-rag}
 
 面向企业内部文档（Confluence / Google Drive / Git / 工单系统）的问答系统，最大痛点不是“向量库接不接得通”，而是**绝不能跨权限泄露机密文档、混合检索召回率不足、以及模型升级后回答质量无从量化验收**。
 
@@ -169,8 +169,8 @@ SaaS 与 B2B 平台需要向成千上万个客户终端可靠投递业务事件�
 - **权限感知检索（ACL-Aware Retrieval）——先过滤还是后过滤？**
   - **严禁先做 Top-K 向量检索再在应用层过滤权限**：若某员工对 Top-10 结果均无权访问，后过滤会直接得到 `0` 条上下文。
   - 生产方案采用 **Pre-filtering（在混合检索查询内下推 `acl_principals && user_groups` 倒排/元数据过滤）**，配合客户权限组缓存与文档删除实时同步（Tombstone 标记），确保越权片段零召回。
-- **混合检索（Hybrid Search）+ 重排（Rerank）+ 可追溯引用**
-  - 将 Dense Embedding（语义匹配）与 BM25（专有名词、错误码、工号精确匹配）通过 RRF（Reciprocal Rank Fusion）融合，再由 Cross-Encoder Reranker 精排 Top-K，生成回答时强制附带可点击的原文锚点引用（Citation），降低幻觉风险。
+- **混合检索（Hybrid Search）+ 重排（Rerank）+ 拒答门禁**
+  - 将 Dense Embedding（语义匹配）与 BM25（专有名词、错误码、工号精确匹配）通过 RRF（Reciprocal Rank Fusion）融合，再由 Cross-Encoder Reranker 精排 Top-K，生成回答时强制附带可点击的原文锚点引用（Citation），置信度不足时显式拒答（Abstention），代码实现见[BM25 + 向量 RRF 混合检索、ACL 过滤与 Eval 评分器](/coding/hybrid-rag-eval)。
 - **离线黄金集评测与线上反馈闭环（Eval & Observability）**
   - 沉淀覆盖「可回答、无权限拒答、知识库不存在拒答」三类场景的 Golden Dataset；CI/发版前跑通检索指标（Recall@K / MRR）与生成指标（Faithfulness / Answer Relevance）；结合前端点踩归因与 Agent Trace（参见[可中断 Tool-Calling Agent 循环](/coding/agent-tool-loop)）持续迭代。
 
@@ -178,7 +178,7 @@ SaaS 与 B2B 平台需要向成千上万个客户终端可靠投递业务事件�
 
 ---
 
-### 8. 面向遗留系统的 FDE 集成网关与多客户配置平台（FDE）
+### 8. 面向遗留系统的 FDE 集成网关与多客户配置平台（FDE） {#fde-integration-gateway}
 
 FDE（Forward Deployed Engineer）经常需要将标准化 SaaS / AI 产品快速交付到各家大客户异构的遗留环境（SOAP XML 接口、非标 SFTP 批量文件、无文档内网 ERP、不同版本 SSO 协议），同时**不能为每个客户复制出一份不可维护的独立代码分支**。
 
@@ -197,10 +197,57 @@ FDE（Forward Deployed Engineer）经常需要将标准化 SaaS / AI 产品快�
 
 ---
 
+### 9. Coding Agent 沙箱执行与 CI 验证闭环平台（AI Harness） {#coding-agent-harness}
+
+自主编码智能体（Coding Agent）需要同时并发修改多个仓库、执行测试命令并自动提交 PR，核心难点是如何**用确定性的工程护栏约束概率性的模型生成**——既防止模型越权破坏宿主机/窃取凭据，又保证并发子任务互不踩踏并能通过可审计的验证门禁。
+
+<AnswerReveal title="查看沙箱隔离、MCP 门禁与确定性验证清单">
+
+- **工作区与执行隔离（Git Worktree / MicroVM Isolation）**
+  - 多任务并发改动同一仓库时，必须为每个任务分配独立的 Git Worktree 或轻量级 MicroVM（如 Firecracker / gVisor 容器），严格限制 CPU/内存/磁盘配额与单步超时；出站网络默认拒绝（Default-Deny），仅按域名白名单放行包管理器或受控 Git 端点，防止凭据外传与宿主机逃逸。
+- **MCP 权限代理与工具固定（MCP Permission Proxy & Tool Pinning）**
+  - 模型进程不能直接持有 GitHub Token、云厂商密钥或生产数据库凭据，所有外呼与高危工具必须经由宿主侧 **MCP Proxy** 转发并动态注入凭据。
+  - 在 Proxy 层落地工具定义 SHA-256 哈希固定（防 Rug-Pull 投毒）、路径/SSRF 沙箱校验，以及按 `'read' | 'write' | 'destructive'` 分级的人工审批门禁，参考实现见[MCP 工具注册表与沙箱权限门禁](/coding/mcp-sandbox-guard)。
+- **确定性验证门禁对抗概率性生成（Deterministic Verification Gates）**
+  - 绝不信任模型自称的“我已修复并通过测试”：在发起 PR / 合并前强制串联确定性流水线——`tsc --strict` 类型检查、单元测试、Schema/内容审计（Audit）与构建产物校验；仅当全部门禁退出码为 `0` 时才允许交付或触发人工 Review。
+- **子智能体上下文隔离（Subagent Context Isolation）**
+  - 调研、大规模检索与平行子任务拆入独立 Subagent 上下文窗口执行，主协调器（Orchestrator）仅接收结构化的 Diff 摘要、文件路径与门禁验证结论，避免海量原始日志污染主上下文导致注意力退化。
+- **全链路 Trace 回放与成本可控（Trace Replay & Budget Control）**
+  - 为每轮 LLM 决策、工具入参/出参、文件变更哈希与单步耗时落盘不可变 Trace（结合[可中断 Tool-Calling Agent 循环](/coding/agent-tool-loop)的步数/Token 预算护栏），支持事故后精确回放（Replay）模型在每一步看到了什么上下文与工具输出。
+
+</AnswerReveal>
+
+---
+
+### 10. Local-First 离线优先协作应用与同步引擎 {#local-first-sync}
+
+面向本地笔记、设计画布或外勤/内网弱网场景的现代应用（如 Linear / Notion / Figma 桌面与 Web 端），要求**本地点击 0ms 响应、断网可完整读写与检索、重新联网后无感增量收敛且支持跨版本平滑迁移**。
+
+<AnswerReveal title="查看本地存储、增量同步与冲突收敛清单">
+
+- **客户端持久化底座：OPFS + SQLite WASM**
+  - 相比 `IndexedDB` 的异步事务开销与序列化瓶颈，现代 Local-First 架构将 **SQLite WASM 运行在 Dedicated/Shared Web Worker 中，并挂载 OPFS（Origin Private File System）`SyncAccessHandle`** 实现近似原生磁盘的同步随机读写，支持本地全文检索（FTS5）与复杂多表 Join，同时不阻塞 UI 主线程。
+- **乐观本地变更队列（Optimistic Local Mutation Queue）**
+  - 所有 UI 写操作先直接写入本地 SQLite 投影表并立即重绘（0ms 乐观更新），同时在同一本地事务内将结构化变更记录（携带全局唯一 `mutationId`、客户端混合逻辑时钟 HLC/Lamport 时间戳与幂等键）追加进本地 `outbox_mutations` 队列，确保断网刷新页面后未同步操作不丢失。
+- **增量同步与 CRDT 收敛（Delta Sync & Convergence）**
+  - **业务对象同步（Sync Engine，如 Replicache / ElectricSQL 思路）**：客户端携带本地 `lastSyncedCheckpoint` 拉取服务端有序增量变更（Pull），并将本地队列批量上行（Push）；服务端依托幂等键去重后落库推进全局单调版本号（Server Seq）。
+  - **细粒度文本/画布协同（CRDT，如 Yjs / Automerge）**：交换双方缺失的 State Vector 二进制增量补丁（Delta），后台定期执行 Snapshot Compaction 压缩历史操作日志体积。
+- **在线/离线冲突解决与 Tombstone 治理**
+  - **字段级 LWW（Last-Write-Wins）vs 因果合并**：非文本业务属性（状态、优先级、指派人）可用按字段粒度的 HLC 时间戳做确定性 LWW（注意避免纯依赖易漂移的客户端物理时钟 `Date.now()`）；集合增删与富文本则使用 CRDT（OR-Set / RGA）保障交换律收敛；删除操作采用带 TTL 回收窗口的软删除 Tombstone，防止离线旧端重连后“幽灵复活”。
+- **客户端 Schema 迁移与损坏自愈（Client Schema Migrations）**
+  - 本地 SQLite 维护严格递增的 `schema_version` 与幂等 DDL 迁移脚本；同步协议携带客户端协议版本号（`protocolVersion`），当本地版本落后过多或检测到本地索引损坏时，自动触发受控的**安全兜底重同步（Snapshot Reset + Rebuild，同时保留未提交的本地 Outbox 差异供用户确认）**。
+
+</AnswerReveal>
+
+---
+
 ## 相关专题延伸阅读
 
 - [全栈/FDE 机试：幂等 Webhook 处理器与限流器](/coding/webhook-idempotency)：HMAC-SHA256 验签、幂等状态机与租户限流实现
 - [AI 工程机试：可中断 Tool-Calling Agent 循环](/coding/agent-tool-loop)：取消信号、预算护栏与副作用审批门禁
+- [AI 工程机试：BM25 + 向量 RRF 混合检索、ACL 过滤与 Eval 评分器](/coding/hybrid-rag-eval)：强制前置 ACL、RRF 融合、拒答门禁与离线 Eval 指标
+- [全栈/分布式机试：持久化工作流引擎与 Saga 补偿状态机](/coding/durable-workflow)：确定性重放（Replay）、步骤幂等键与逆序 LIFO Saga 补偿
+- [2026 Agent 安全机试：MCP 工具注册表与沙箱权限门禁](/coding/mcp-sandbox-guard)：SHA-256 防投毒固定、路径/SSRF 防护与脱敏审计日志
 - [FDE 现场排障：全链路故障定位与止血实战](/coding/live-debugging)：反向代理 SSO 死循环、SSE 首包缓冲与并发账本漂移实战
 - [高并发与千万级访问前端架构](/Collection/DozensOfVisits)：流量削峰、CDN 容灾、版本控制与边缘监控实践
 - [浏览器白屏原因与全链路排查](/Collection/WhiteScreen)：从 DNS、CDN、CSP 到 Hydration 异常的系统化排查树

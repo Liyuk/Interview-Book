@@ -153,9 +153,16 @@ describe('buildCatalog & serializeCatalog', () => {
         '---',
         '# 端到端系统设计专题',
         '## 高频设计题',
-        '### 1. 多租户 Webhook 投递与幂等网关',
+        '### 1. 多租户 Webhook 投递与幂等网关 {#webhook-gateway}',
+        '<AnswerReveal title="设计检查单">',
+        '### 折叠区内的子标题不应被提取',
+        '- 折叠区内的列表项不应干扰',
+        '</AnswerReveal>',
         '### 2. 流式 RAG Copilot 与引用溯源架构',
-        '### 企业级实时协作白板（CRDT）',
+        '```md',
+        '### 代码块里的三级标题不应被提取',
+        '```',
+        '### 9. Coding Agent 沙箱执行与权限门禁 {#coding-agent-harness}',
       ].join('\n'),
     );
 
@@ -205,16 +212,26 @@ describe('buildCatalog & serializeCatalog', () => {
 
     const sysDesignItems = catalog.items.filter((i) => i.category === 'system-design');
     expect(sysDesignItems).toHaveLength(3);
-    expect(sysDesignItems.map((i) => i.title)).toEqual([
-      '多租户 Webhook 投递与幂等网关',
-      '流式 RAG Copilot 与引用溯源架构',
-      '企业级实时协作白板（CRDT）',
+    expect(
+      sysDesignItems.map((i) => ({ title: i.title, route: i.route })),
+    ).toEqual([
+      {
+        title: '多租户 Webhook 投递与幂等网关',
+        route: '/system-design/#webhook-gateway',
+      },
+      {
+        title: '流式 RAG Copilot 与引用溯源架构',
+        route: '/system-design/',
+      },
+      {
+        title: 'Coding Agent 沙箱执行与权限门禁',
+        route: '/system-design/#coding-agent-harness',
+      },
     ]);
     expect(
       sysDesignItems.every(
         (i) =>
           i.sourcePath === 'docs/system-design/index.md' &&
-          i.route === '/system-design/' &&
           i.difficulty === 'advanced' &&
           i.hasDeepDive === true,
       ),

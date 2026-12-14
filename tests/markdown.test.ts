@@ -253,4 +253,56 @@ describe('extractGuideQuestions', () => {
       hasDeepDive: false,
     });
   });
+
+  it('ignores bullets inside <AnswerReveal> blocks and routes non-deep-dive items to explicit {#anchor-id} sections', () => {
+    const md = [
+      '---',
+      'title: Backend & Data',
+      '---',
+      '',
+      '## 缓存与一致性 {#cache-consistency}',
+      '- Redis 缓存穿透、击穿与雪崩治理',
+      '<AnswerReveal title="参考答案速览">',
+      '- 折叠卡片内的清单项不应被抽取',
+      '- 另一个折叠答案要点',
+      '</AnswerReveal>',
+      '- [事件总线与幂等消费](/Collection/Events.md)',
+      '',
+      '```md',
+      '<AnswerReveal title="代码示例">',
+      '- 代码块里的示例也不应被抽取',
+      '```',
+      '',
+      '## 无锚点小节',
+      '- 使用 `<AnswerReveal>` 组件时的无锚点问题',
+    ].join('\n');
+
+    const items = extractGuideQuestions(md, 'docs/guide/backend-data.md', {
+      category: 'backend-data',
+      categoryLabel: '后端、API 与数据层',
+      categoryLabelEn: 'Backend, API & Data',
+      route: '/guide/backend-data',
+      defaultDifficulty: 'intermediate',
+    });
+
+    expect(items).toHaveLength(3);
+    expect(items[0]).toMatchObject({
+      title: 'Redis 缓存穿透、击穿与雪崩治理',
+      section: '缓存与一致性',
+      route: '/guide/backend-data#cache-consistency',
+      hasDeepDive: false,
+    });
+    expect(items[1]).toMatchObject({
+      title: '事件总线与幂等消费',
+      section: '缓存与一致性',
+      route: '/Collection/Events',
+      hasDeepDive: true,
+    });
+    expect(items[2]).toMatchObject({
+      title: '使用 <AnswerReveal> 组件时的无锚点问题',
+      section: '无锚点小节',
+      route: '/guide/backend-data',
+      hasDeepDive: false,
+    });
+  });
 });

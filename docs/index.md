@@ -5,7 +5,7 @@ title: Interview Book
 hero:
   name: Interview Book
   text: 面向全栈、AI 应用与驻场交付工程师（FDE）的知识体系、实战机试与系统设计手册
-  tagline: 覆盖现代 Web、后端 API 与数据层、云原生工程化、AI Agent 工程、FDE 驻场交付及端到端实战机试，系统构建面向 2026 的工程能力图谱。
+  tagline: 覆盖现代 Web（React 19 Compiler / Node 24）、后端与 Durable Execution / Local-First、MCP / Coding Agent Harness、Enterprise AI FDE，以及 9 个可运行实战机试与 10 大端到端系统设计。
   actions:
     - theme: brand
       text: 开始阅读 →
@@ -19,16 +19,16 @@ hero:
 
 features:
   - title: 全栈 Web · API 与数据层
-    details: 串联现代 Web/TS/框架与后端 API 契约、OAuth/RLS 多租户安全、零停机迁移、Outbox 一致性与高并发韧性。
+    details: 串联现代 Web/TS/React 19 与后端契约、Passkeys/OAuth 2.1/RLS、PG 统一栈、Local-First 同步与 Durable Execution。
     link: /guide/backend-data
   - title: AI 全栈与 Agent 工程
-    details: 深入流式 Agentic UI、Human-in-the-Loop、混合检索 RAG/ACL、Tool-Calling 编排与 Eval/安全/成本治理。
+    details: 深入流式 Agentic UI/WebRTC、混合检索 RAG/ACL、MCP/Skills、Coding Agent Harness、Prompt Caching 与沙箱权限门禁。
     link: /guide/ai-systems
   - title: FDE 驻场交付与排障
-    details: 聚焦无文档遗留集成与脏数据治理、48 小时 PoC 到 SLA、防分叉产品抽象以及全链路 Live Debugging 止血。
+    details: 聚焦遗留集成与 BYOK/ZDR 私有化、Enterprise AI 双层防幻觉与冷启动 Golden Eval、Adapter 防分叉与 Live Debugging。
     link: /guide/fde
-  - title: 实战机试与交互自测
-    details: 结合可运行全栈/AI/FDE 机试与端到端系统设计，在 Study Hub 按章节、难度与掌握状态过滤并支持 JSON 备份。
+  - title: 9 大实战机试 · 10 大系统设计 · Study Hub
+    details: 核心章节内嵌可折叠「核心考点与权衡矩阵速查卡片」，搭配 9 个可运行实战机试与 Study Hub 精准章节锚点跳转。
     link: /practice/
 ---
 
@@ -36,13 +36,13 @@ features:
   <div class="compass-banner__content">
     <span class="compass-banner__eyebrow">MECE 分工 · INTERVIEW COMPASS</span>
     <h2>把硬核技术准备转化为证据化的面试与晋升表达</h2>
-    <p><strong>Interview Book</strong> 聚焦技术原理、可运行手写/FDE 机试、端到端系统设计与学习进度追踪，提供参考解法与权衡对比；<strong>Interview Compass</strong> 则聚焦岗位职责、考察意图、行为追问、1–4 档证据锚点、六步归因表达与职级校准，刻意不提供标准答案，帮助候选人与面试官把真实经历讲透、判准。</p>
+    <p><strong>Interview Book</strong> 聚焦技术原理、9 个可运行手写/FDE 机试、10 大端到端系统设计与速查权衡矩阵；<strong>Interview Compass</strong> 则聚焦岗位职责、考察意图、行为追问、1–4 档证据锚点、六步归因表达与职级校准，刻意不提供标准答案，帮助候选人与面试官把真实经历讲透、判准。</p>
   </div>
   <a class="compass-banner__link" href="https://liyuk.github.io/interview-compass/" target="_blank" rel="noreferrer">探索 Interview Compass <span aria-hidden="true">→</span></a>
 </div>
 
-## 如何使用这本知识库
+## 2026 升级亮点与使用路径
 
-1. **先看全局地图**：阅读 [Introduce 导读](/guide/) 中的 **MECE 六大能力域地图** 与 [Entry 入门路线](/guide/entry)，快速建立全栈、AI 与 FDE 坐标并定位盲区。
-2. **按能力域补齐**：按需深入 [Basic](/guide/basic) / [Advanced](/guide/advanced) / [Framework](/guide/framework)、[Backend, API & Data](/guide/backend-data)、[Engineering](/guide/engineering)、[AI Systems & Agents](/guide/ai-systems)、[FDE](/guide/fde) 与 [Foundation](/guide/foundation)。
-3. **机试、自测与表达校准**：动手完成 [实战机试](/coding/) 与 [端到端系统设计](/system-design/)，在 [交互式题库自测](/practice/) 中追踪「未开始 / 复习中 / 已掌握」，并通过 [Interview Compass 指引](/guide/interview-compass) 完成表达与职级校准。
+1. **核心章节自成一体 + 速查卡片**：每个核心章节二级专题均嵌入可折叠**核心考点、权衡矩阵与避坑速查卡片**，先独立思考问题清单，再展开核对表格式对比与生产坑点。
+2. **9 个实战机试 + 10 大端到端系统设计**：前往 [实战机试总览](/coding/) 演练 [混合 RAG 与 Eval](/coding/hybrid-rag-eval)、[Durable Execution 工作流](/coding/durable-workflow)、[MCP 安全沙箱门禁](/coding/mcp-sandbox-guard) 等 9 个可运行实验，并在 [系统设计专题](/system-design/) 拆解 [Coding Agent Harness](/system-design/#coding-agent-harness) 与 [Local-First Sync Engine](/system-design/#local-first-sync)。
+3. **Study Hub 精准锚点直达 + 表达校准**：先在 [Introduce 导读](/guide/) 查看 **MECE 六大能力域地图**，再通过 [交互式题库自测](/practice/) 按分类与难度筛选并一键跳转精准章节锚点，最后配合 [Interview Compass 指引](/guide/interview-compass) 完成表达与职级校准。
