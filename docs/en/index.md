@@ -4,7 +4,7 @@ title: Interview Book
 hero:
   name: Interview Book
   text: Open-source technical handbook for Full-Stack, AI Systems, and Forward Deployed Engineers (FDE).
-  tagline: From Web and TypeScript internals to backend APIs, data consistency, AI/RAG agents, FDE integration, and practical coding labs.
+  tagline: From Web and TypeScript internals to backend APIs, data consistency, AI/RAG agents, FDE integration, 9 practical labs, and 10 end-to-end system designs.
   actions:
     - theme: brand
       text: Get Started
@@ -17,19 +17,19 @@ hero:
       link: /
 features:
   - title: Full-Stack Web, APIs & Data
-    details: Build durable mental models across HTML/CSS/JS/TS, modern frameworks, REST/GraphQL/RPC APIs, auth boundaries, and database consistency.
+    details: Build durable mental models across HTML/CSS/JS/TS, modern frameworks, APIs, auth, and data consistency—backed by collapsible Core Takeaways & Trade-off Matrices in every chapter.
     link: /en/guide/roadmap
     linkText: View 6-Domain Roadmap
   - title: AI Systems & FDE Delivery
-    details: Master RAG pipelines, tool-calling agent loops, evals, and Forward Deployed Engineering (FDE) customer integration, guardrails, and rollouts.
+    details: Master RAG pipelines, MCP & agent tool loops, evals, security guardrails, and Forward Deployed Engineering (FDE) customer integration and rollouts.
     link: /en/guide/roadmap#ai-and-fde
     linkText: Explore AI & FDE
-  - title: Coding & Live Debugging Labs
-    details: Practice webhook idempotency, agent tool loops, live debugging triage, 45-minute machine tests, and end-to-end system design.
+  - title: 9 Coding Labs & 10 System Designs
+    details: Practice 9 runnable coding, AI security, and FDE live-debugging labs plus 10 end-to-end system design scenarios—including Coding Agent Harness and Local-First Sync Engines.
     link: /coding/
     linkText: Open Coding Lab
   - title: Interactive Study Hub
-    details: Filter the entire topic catalog by domain and difficulty, track mastery locally in your browser, and export or import JSON progress.
+    details: "Filter the entire topic catalog by domain and difficulty, jump directly to exact #section anchors, track mastery locally in your browser, and export or import JSON progress."
     link: /en/practice/
     linkText: Launch Study Hub
 ---
@@ -45,6 +45,6 @@ features:
 
 ## How to Use This Handbook
 
-1. Start with the [Introduction](/en/guide/) to see how the v2.0 MECE 6-Domain architecture connects English orientation pages with Chinese deep-dive modules.
-2. Follow the [6-Domain Learning Roadmap](/en/guide/roadmap) to audit gaps across Client Web, Backend & Data, Cloud & Observability, AI Systems, FDE Delivery, and Coding/System Design.
-3. Track mastery in the [Interactive Study Hub](/en/practice/), drill [Coding & Live Debugging Labs](/coding/) and [System Design](/system-design/), then calibrate behavioral framing in [Interview Compass](https://liyuk.github.io/interview-compass/en/).
+1. **Self-Contained Chapters with Collapsible Cheat-Sheets**: Start with the [Introduction](/en/guide/) and [6-Domain Learning Roadmap](/en/guide/roadmap). Every domain chapter embeds collapsible **Core Takeaways & Trade-off Matrices** (`<AnswerReveal>`) so chapters stay self-contained without wall-of-text bloat.
+2. **9 Runnable Labs & 10 System Design Scenarios**: Drill **9 runnable coding, AI security, and FDE live-debugging labs** in [Coding & Live Debugging Labs](/coding/) alongside **10 end-to-end architecture playbooks** in [System Design](/system-design/), including [Coding Agent Harness](/system-design/#coding-agent-harness) and [Local-First Sync Engines](/system-design/#local-first-sync).
+3. **Direct `#section` Study Hub & MECE Calibration**: Track mastery in the [Interactive Study Hub](/en/practice/)—jumping straight to exact `#section` anchors inside deep-dive chapters—then calibrate behavioral framing in [Interview Compass](https://liyuk.github.io/interview-compass/en/).

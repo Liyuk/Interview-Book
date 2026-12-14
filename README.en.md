@@ -5,21 +5,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-3eaf7c.svg)](./LICENSE)
 [![VitePress](https://img.shields.io/badge/Built%20with-VitePress%201.6-646cff.svg)](https://vitepress.dev/)
 
-> Engineering knowledge base, hands-on coding & FDE labs, end-to-end system design, and interactive Study Hub for **Full-Stack, AI Systems, and Forward Deployed Engineers (FDE)** (v2.0).
+> Engineering knowledge base, 9 hands-on coding & FDE labs, 10 end-to-end system designs, and interactive Study Hub for **Full-Stack, AI Systems, and Forward Deployed Engineers (FDE)** (v2.0).
 
 **[Live Documentation](https://liyuk.github.io/Interview-Book/)** · **[English Portal](https://liyuk.github.io/Interview-Book/en/)** · **[Interactive Study Hub](https://liyuk.github.io/Interview-Book/practice/)** · **[Interview Compass](https://liyuk.github.io/interview-compass/en/)** · **[简体中文 README](./README.md)**
 
 ---
 
-## Mission & What's New in v2.0
+## Mission & 2026 Depth Upgrades
 
 Originally curated in 2018 to eliminate fragmented search noise, **Interview Book** helps engineers structure foundational knowledge, build real-world implementation rigor, and sharpen architectural trade-off judgment.
 
-Version 2.0 expands from pure frontend preparation into a unified **Full-Stack · AI Systems · FDE** engineering handbook:
+Version 2.0 and its 2026 depth upgrade establish a unified **Full-Stack · AI Systems · FDE** engineering handbook:
 
-- **MECE 6-Domain Curriculum**: Retired obsolete topics (AngularJS, YSlow, legacy float hacks) and structured the handbook across **Modern Web & Client**, **Backend, API & Data**, **Engineering, Cloud & Reliability**, **AI Systems & Agents**, **Forward Deployed Engineering (FDE)**, and **Hands-On Coding, System Design & CS Foundations**.
-- **Coding & FDE Labs**: Added executable TypeScript machine-test challenges covering **Idempotent Webhook Handler & Token Bucket**, **Abortable Tool-Calling Agent Loop**, and **FDE Live Debugging**, alongside **In-Memory File Manager**, **Async Concurrency**, and **Fisher–Yates Shuffle**.
-- **Interactive Study Hub**: Built with Vue 3 + TypeScript (`<StudyDashboard />` & `<ChapterProgress />`), supporting filtering by category, difficulty, and mastery status with `localStorage` persistence and JSON import/export.
+- **MECE 6-Domain Curriculum Aligned with 2026 Engineering**: Retired obsolete topics and aligned the handbook with modern production engineering—**React 19 Compiler**, **Node 24**, **Durable Execution**, **Local-First Sync**, **MCP / Agent Skills**, **Coding Agent Harness**, and **Enterprise AI FDE**.
+- **Collapsible Quick-Reference & Trade-Off Cards (`<AnswerReveal>`)**: Every core chapter section now embeds a compact, high-density quick-reference card featuring decision matrices, SQL/architecture patterns, and production pitfalls—keeping each chapter self-contained without cluttering the question index.
+- **9 Executable Coding & FDE Labs + 10 End-to-End System Designs**: Expanded with **Hybrid RAG, ACL Filtering & Eval Scorer**, **Durable Workflow Engine & Saga Compensation**, and **MCP Tool Registry & Sandbox Guard**, alongside **Coding Agent Harness** and **Local-First Sync Engine** system designs.
+- **Precise Section Anchor Routing in Study Hub**: Every `##` section carries an explicit ASCII `{#slug}` anchor so the Vue 3 + TypeScript Study Hub jumps directly to the exact section, alongside category/difficulty/mastery filtering and JSON import/export.
 - **Automated Engineering Quality Gates**: Deterministic catalog generation, content/link auditing CLI, Vitest test suite, and GitHub Actions CI/CD deployment.
 
 ---
@@ -28,21 +29,24 @@ Version 2.0 expands from pure frontend preparation into a unified **Full-Stack �
 
 | Domain | Core Coverage | Entry |
 | --- | --- | --- |
-| **1. Client & Modern Web** | HTML5/ARIA, CSS Grid/Container Queries, JS internals, TypeScript type system, React 18/19, Vue 3, Meta-Frameworks | [Basic](docs/guide/basic.md) · [Advanced](docs/guide/advanced.md) · [Framework](docs/guide/framework.md) |
-| **2. Backend, API & Data** | REST/GraphQL/tRPC, Idempotency & Webhooks, OAuth 2.1/RLS multi-tenancy, zero-downtime migrations, Outbox & resilience | [Backend, API & Data](docs/guide/backend-data.md) |
-| **3. Engineering, Cloud & Reliability** | Vite/Monorepo, testing pyramid, RUM/CWV, multi-stage Docker, Edge/Serverless, SLI/SLO & OpenTelemetry | [Engineering](docs/guide/engineering.md) · [Architecture](docs/guide/architecture.md) |
-| **4. AI Systems & Agents** | Streaming Agentic UI, Human-in-the-Loop, Hybrid RAG & ACLs, Tool-Calling orchestration, Evals, security & cost governance | [AI Systems & Agents](docs/guide/ai-systems.md) |
-| **5. Forward Deployed Engineering (FDE)** | Legacy/dirty data integration, 48h PoC to SLA, adapter abstraction without repo forks, Live Debugging & postmortems | [Forward Deployed Engineering](docs/guide/fde.md) |
-| **6. Coding, System Design & CS Foundations** | Hands-on labs, end-to-end system design, OS/Network/Algorithms/Compilers/Distributed theory, deep dives & team growth | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
+| **1. Client & Modern Web** | HTML5/ARIA, CSS Grid/Container Queries, JS internals, TypeScript type system, React 18/19 Compiler, Vue 3, Meta-Frameworks | [Basic](docs/guide/basic.md) · [Advanced](docs/guide/advanced.md) · [Framework](docs/guide/framework.md) |
+| **2. Backend, API & Data** | REST/GraphQL/tRPC, Durable Execution, Passkeys/OAuth 2.1/RLS, PG unified stack & Local-First sync, Outbox & resilience | [Backend, API & Data](docs/guide/backend-data.md) |
+| **3. Engineering, Cloud & Reliability** | Vite/Monorepo, Node 24 runtime, testing pyramid, RUM/CWV, multi-stage Docker, Edge/Serverless, SLI/SLO & OpenTelemetry | [Engineering](docs/guide/engineering.md) · [Architecture](docs/guide/architecture.md) |
+| **4. AI Systems & Agents** | Streaming Agentic UI/WebRTC, Hybrid RAG & ACLs, MCP/Skills & Coding Agent Harness, Prompt Caching & sandbox security | [AI Systems & Agents](docs/guide/ai-systems.md) |
+| **5. Forward Deployed Engineering (FDE)** | Legacy integration & BYOK/ZDR air-gapped deployments, dual-layer anti-hallucination & cold-start Golden Eval, Live Debugging | [Forward Deployed Engineering](docs/guide/fde.md) |
+| **6. Coding, System Design & CS Foundations** | 9 hands-on labs, 10 end-to-end system designs, OS/Network/Algorithms/Compilers/Distributed theory, deep dives & team growth | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
 
 Additional portals: [Guide Overview](docs/guide/index.md) · [Study Hub](docs/practice/index.md) · [Deep-Dive Collection](docs/Collection/Events.md) · [English Docs](docs/en/index.md)
 
 ---
 
-## Coding & FDE Labs (`docs/coding/`)
+## 9 Coding & FDE Labs (`docs/coding/`)
 
 | Lab | Domain | Focus |
 | --- | --- | --- |
+| [Hybrid RAG, ACL Filtering & Eval Scorer](docs/coding/hybrid-rag-eval.md) | AI Systems | BM25 + Dense vector RRF fusion, pre-filtering tenant ACL checks, Recall@K / MRR evaluation |
+| [Durable Workflow & Saga State Machine](docs/coding/durable-workflow.md) | Backend / Distributed | Deterministic event-history replay, step memoization, and reverse Saga compensation |
+| [MCP Tool Registry & Sandbox Permission Guard](docs/coding/mcp-sandbox-guard.md) | AI Security | Tool Poisoning / Rug-Pull hash pinning, Confused Deputy defense, and least-privilege execution gate |
 | [Idempotent Webhook Handler & Rate Limiter](docs/coding/webhook-idempotency.md) | Backend / FDE | Constant-time HMAC-SHA256 verification, replay window, idempotency state machine, per-tenant token bucket |
 | [Abortable Tool-Calling Agent Loop](docs/coding/agent-tool-loop.md) | AI Systems | `AbortSignal` propagation, step/token budgets, Zod/schema validation, side-effect approval, backoff retry |
 | [FDE Live Debugging Scenarios](docs/coding/live-debugging.md) | FDE | Proxy header & SSO redirect loops, SSE buffering & disconnect cost leaks, concurrent webhook double-crediting |
@@ -52,13 +56,19 @@ Additional portals: [Guide Overview](docs/guide/index.md) · [Study Hub](docs/pr
 
 ---
 
+## 10 End-to-End System Designs (`docs/system-design/`)
+
+Covers Design Systems, 100k-Row Virtual Tables, Multipart Resumable Uploads, CRDT Collaborative Editing, Streaming AI Chat, Multi-Tenant Webhook Delivery, ACL-Aware RAG, FDE Integration Gateways, plus **[Coding Agent Harness](docs/system-design/index.md#coding-agent-harness)** and **[Local-First Sync Engine](docs/system-design/index.md#local-first-sync)** (full index at [System Design](docs/system-design/index.md)).
+
+---
+
 ## MECE Split with Interview Compass
 
 **Interview Book** and **[Interview Compass](https://liyuk.github.io/interview-compass/en/)** ([companion guide](docs/guide/interview-compass.md)) are strictly orthogonal:
 
 | Dimension | Interview Book (This Repo) | Interview Compass |
 | --- | --- | --- |
-| **Core Purpose** | Technical principles, executable coding & FDE labs, end-to-end system design, and study progress tracking | Role expectations, probing intent, behavioral follow-ups, 1–4 evidence anchors, six-step attribution & level calibration |
+| **Core Purpose** | Technical principles, 9 executable coding & FDE labs, 10 end-to-end system designs, trade-off matrices & study progress tracking | Role expectations, probing intent, behavioral follow-ups, 1–4 evidence anchors, six-step attribution & level calibration |
 | **Solution Policy** | **Provides reference implementations, edge-case tests, and trade-off comparisons** | **Intentionally provides no canned answers**, anchoring evaluation in real project evidence and outcomes |
 
 ---
@@ -66,7 +76,7 @@ Additional portals: [Guide Overview](docs/guide/index.md) · [Study Hub](docs/pr
 ## Engineering Stack & Quickstart
 
 - **Stack**: VitePress 1.6 + Vue 3 + TypeScript (strict) + Vitest + GitHub Actions.
-- **Deterministic Catalog (`scripts/generate-catalog.ts`)**: Indexes `docs/guide/*.md`, `docs/coding/`, `docs/system-design/`, `docs/Collection/`, and `docs/team/` into `docs/.vitepress/data/catalog.json`, verified by `npm run audit`.
+- **Deterministic Catalog (`scripts/generate-catalog.ts`)**: Indexes `docs/guide/*.md` (skipping collapsed `<AnswerReveal>` content and resolving explicit `{#slug}` anchors), `docs/coding/`, `docs/system-design/`, `docs/Collection/`, and `docs/team/` into `docs/.vitepress/data/catalog.json`, verified by `npm run audit`.
 - **Content & Link Auditor (`scripts/audit-content.ts`)**: Enforces YAML frontmatter titles, HTTPS links, valid internal/image references, zero unclosed Markdown links, and zero orphan pages.
 
 Requires **Node.js >= 22** (Node 24 recommended via [`.nvmrc`](./.nvmrc)):

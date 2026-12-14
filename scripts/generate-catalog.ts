@@ -5,10 +5,14 @@ import {
   extractGuideQuestions,
   inferDifficulty,
   parseFrontmatter,
+  parseHeadingWithAnchor,
   slugifyAscii,
   stableItemId,
   stripMarkdown,
   toVitePressRoute,
+  updateAnswerRevealDepth,
+  updateFenceState,
+  type FenceState,
   type GuideCategoryMeta,
 } from './lib/markdown.ts';
 import type { CatalogCategory, CatalogData, CatalogItem, Difficulty } from './lib/types.ts';
@@ -241,10 +245,26 @@ export function buildCatalog(docsRootDir: string): CatalogData {
       scannedPages.add(sourcePath);
       const { body, data } = parseFrontmatter(fs.readFileSync(indexPath, 'utf8'));
       const lines = body.replace(/\r\n/g, '\n').split('\n');
+      let fence: FenceState | null = null;
+      let answerRevealDepth = 0;
+
       for (const rawLine of lines) {
+        const fenceUpdate = updateFenceState(rawLine.trimStart(), fence);
+        fence = fenceUpdate.next;
+        if (fenceUpdate.isFenceLine || fence !== null) {
+          continue;
+        }
+
+        const answerRevealUpdate = updateAnswerRevealDepth(rawLine, answerRevealDepth);
+        answerRevealDepth = answerRevealUpdate.nextDepth;
+        if (answerRevealUpdate.shouldSkip) {
+          continue;
+        }
+
         const h3Match = rawLine.match(/^###\s+(.+)$/);
         if (!h3Match) continue;
-        const cleanTitle = stripMarkdown(h3Match[1]).replace(/^\d+\.\s*/, '').trim();
+        const { text: rawHeadingText, anchor } = parseHeadingWithAnchor(h3Match[1]);
+        const cleanTitle = stripMarkdown(rawHeadingText).replace(/^\d+\.\s*/, '').trim();
         if (!cleanTitle) continue;
         pushUniqueItem({
           id: stableItemId('system-design', `${sourcePath}:${cleanTitle}`, cleanTitle),
@@ -255,7 +275,7 @@ export function buildCatalog(docsRootDir: string): CatalogData {
           section: data.section || pageDir.categoryLabelEn,
           difficulty: 'advanced',
           sourcePath,
-          route: '/system-design/',
+          route: anchor ? `/system-design/#${anchor}` : '/system-design/',
           hasDeepDive: true,
         });
       }

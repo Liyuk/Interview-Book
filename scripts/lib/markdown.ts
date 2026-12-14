@@ -245,12 +245,12 @@ export function stripMarkdown(text: string): string {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-interface FenceState {
+export interface FenceState {
   char: '`' | '~';
   length: number;
 }
 
-function updateFenceState(trimmedLine: string, current: FenceState | null): {
+export function updateFenceState(trimmedLine: string, current: FenceState | null): {
   next: FenceState | null;
   isFenceLine: boolean;
 } {
@@ -269,6 +269,41 @@ function updateFenceState(trimmedLine: string, current: FenceState | null): {
     return { next: null, isFenceLine: true };
   }
   return { next: current, isFenceLine: false };
+}
+
+export function updateAnswerRevealDepth(
+  rawLine: string,
+  currentDepth: number,
+): {
+  nextDepth: number;
+  shouldSkip: boolean;
+} {
+  const masked = maskInlineCode(rawLine);
+  const openCount = (masked.match(/<AnswerReveal\b(?![^>]*\/>)/gi) ?? []).length;
+  const closeCount = (masked.match(/<\/AnswerReveal\s*>/gi) ?? []).length;
+  const wasInside = currentDepth > 0;
+  const nextDepth = Math.max(0, currentDepth + openCount - closeCount);
+  return {
+    nextDepth,
+    shouldSkip: wasInside || openCount > 0 || closeCount > 0,
+  };
+}
+
+export function parseHeadingWithAnchor(rawHeadingText: string): {
+  text: string;
+  anchor: string | null;
+} {
+  const anchorMatch = rawHeadingText.match(/^(.+?)\s*\{#([A-Za-z0-9_-]+)\}\s*$/);
+  if (anchorMatch) {
+    return {
+      text: anchorMatch[1],
+      anchor: anchorMatch[2],
+    };
+  }
+  return {
+    text: rawHeadingText,
+    anchor: null,
+  };
 }
 
 export function extractMarkdownLinks(content: string): ExtractedLink[] {
@@ -597,7 +632,9 @@ export function extractGuideQuestions(
   const lines = body.replace(/\r\n/g, '\n').split('\n');
   const items: CatalogItem[] = [];
   let fence: FenceState | null = null;
+  let answerRevealDepth = 0;
   let currentSection = categoryMeta.categoryLabelEn || categoryMeta.categoryLabel;
+  let currentAnchor: string | null = null;
 
   const seenIds = new Map<string, number>();
 
@@ -608,9 +645,17 @@ export function extractGuideQuestions(
       continue;
     }
 
+    const answerRevealUpdate = updateAnswerRevealDepth(rawLine, answerRevealDepth);
+    answerRevealDepth = answerRevealUpdate.nextDepth;
+    if (answerRevealUpdate.shouldSkip) {
+      continue;
+    }
+
     const h2Match = rawLine.match(/^##\s+(.+)$/);
     if (h2Match) {
-      const cleanSection = stripMarkdown(h2Match[1]);
+      const { text: headingText, anchor } = parseHeadingWithAnchor(h2Match[1]);
+      const cleanSection = stripMarkdown(headingText);
+      currentAnchor = anchor;
       if (cleanSection) {
         currentSection = cleanSection;
       }
@@ -634,7 +679,7 @@ export function extractGuideQuestions(
     );
 
     let hasDeepDive = false;
-    let route = categoryMeta.route;
+    let route = currentAnchor ? `${categoryMeta.route}#${currentAnchor}` : categoryMeta.route;
 
     if (internalLink) {
       hasDeepDive = true;

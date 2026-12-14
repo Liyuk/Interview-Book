@@ -371,4 +371,4 @@ export function signWebhookBody(rawBody: string, secret: string, timestampSec: n
 
 - **密钥轮换（Zero-Downtime Secret Rotation）**：`secretByTenant` 返回活跃密钥数组 `[currentSecret, previousSecret]`，过渡期内任一密钥验签通过即放行，平滑完成租户密钥轮换。
 - **Webhook 异步削峰**：当下游处理耗时超过上游超时阈值（如 Stripe 要求 5s 内返回 `2xx`）时，验签并落盘 `processing` 事件后立即返回 `202 Accepted`，再由后台 Worker 异步消费。
-- **关联延伸**：多租户投递与对账架构设计可进一步参考[端到端系统设计专题：多租户 Webhook 投递与事件对账平台](/system-design/#_6-多租户-webhook-投递与事件对账平台-full-stack-fde)。
+- **关联延伸**：多租户投递与对账架构设计可进一步参考[端到端系统设计专题：多租户 Webhook 投递与事件对账平台](/system-design/#webhook-platform)。

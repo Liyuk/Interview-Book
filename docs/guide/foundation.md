@@ -12,7 +12,7 @@ title: Foundation
 
 ![基础书籍](../assets/imgs/books.jpeg)
 
-## Operating System
+## Operating System {#os}
 
 - 进程、线程与协程的调度粒度、上下文切换开销及适用场景
 - 虚拟地址与物理地址映射、页表与 TLB 快表的作用
@@ -21,12 +21,38 @@ title: Foundation
 - 经典并发同步问题：读者-写者、生产者-消费者、哲学家进餐与死锁四条件及避免策略（银行家算法）
 - 页面置换算法：OPT、FIFO、NRU、Clock（二次机会）、LRU 及工作集模型
 
-## Computer Organization
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 执行单元 / 机制 | 调度者与栈隔离 | 上下文切换开销 | 阻塞与多核并行 | 典型工程映射 |
+| --- | --- | --- | --- | --- |
+| **进程（Process）** | OS 内核抢占调度；独立虚拟地址空间 | 高（切换页表、刷新 TLB、内核态切换） | 天然隔离防崩溃扩散 | Chrome 多进程标签页、Worker 子进程 |
+| **线程（Thread）** | OS 内核抢占调度；共享进程堆，独立栈 | 中（仅切换寄存器与栈指针，约微秒级） | 可利用多核，需锁同步共享内存 | JVM/Go M:N 底层载体、libuv 线程池 |
+| **协程 / 用户态任务** | 运行时/事件循环协作调度；极小栈或栈帧 | 极低（用户态保存少量寄存器，纳秒级） | 单核高并发 I/O 极佳，CPU 密集会饿死同核任务 | Go goroutine、JS `async/await`、Python `asyncio` |
+
+- **IPC 与锁选型要点**：同机高频大容量共享选**共享内存 + 信号量/环形队列**（零拷贝）；跨进程解耦选 **Unix Domain Socket / Pipe**。短临界区用自旋锁（避免上下文切换），长等待或持锁可能休眠必须用互斥锁（Mutex）。
+- **页面置换核心对比**：FIFO 存在 **Belady 异常**（增加物理页框反而缺页变多）；真实 OS 常用 **Clock（二次机会）** 用硬件访问位逼近 LRU；数据库缓冲池常结合 LRU-K 防止全表扫描冲刷热页。
+- **死锁四必要条件**：互斥、占有且等待、不可抢占、循环等待。工程中最常用的预防手段是**全局固定加锁顺序**（打破循环等待）。
+
+</AnswerReveal>
+
+## Computer Organization {#computer-org}
 
 - 缺页中断处理流程与局部性原理（时间局部性、空间局部性）对 CPU 缓存命中率的影响
 - CPU 指令流水线、分支预测与多级缓存（L1/L2/L3）一致性问题（MESI 与伪共享）
 
-## Network
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 存储 / 硬件机制 | 典型访问延迟量级 | 核心原理 | 工程性能杀手与优化 |
+| --- | --- | --- | --- |
+| **L1 / L2 / L3 Cache** | ~1ns / ~4ns / ~15ns | 按 **Cache Line（常见 64 Bytes）** 搬运 | **伪共享（False Sharing）**：多核高频写同一缓存行内不同变量导致 MESI 反复失效，用填充对齐（Padding）隔离 |
+| **主内存（DRAM）** | ~100ns（跨 NUMA 更慢） | 连续数组访问触发硬件预取（Prefetch） | 链表/离散指针跳跃破坏空间局部性，紧凑数组/SoA 布局快数倍 |
+| **分支预测与流水线** | 预测失败罚时 10~20 周期 | CPU 提前取指译码投机执行 | 不可预测的随机分支导致流水线清空；排序后过滤或无分支位运算可消除抖动 |
+
+- **TLB 与缺页代价**：TLB（页表缓存）未命中将触发多级页表遍历；若发生 Major Page Fault（磁盘 Swap 换入），延迟飙升至毫秒级（比内存慢 5 个数量级），高并发数据库/Redis 必须禁用或严格限制 Swap。
+
+</AnswerReveal>
+
+## Network {#network}
 
 - [帧、报文、报文段、分组、包、数据报的概念与分层封装](https://www.cnblogs.com/sddai/p/5649939.html)
 - DNS 递归与迭代解析流程、TTL 缓存与 HTTPDNS 防劫持思路
@@ -35,7 +61,20 @@ title: Foundation
 - 路由选择基础：RIP、OSPF、BGP 与 CIDR 子网划分
 - 差错检验与网络安全基础（对称/非对称加密、数字签名与 CA 证书链）
 
-## Algorithm
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 传输 / 安全协议 | 建连与握手开销 | 队头阻塞（HOL Blocking） | 连接迁移与安全边界 | 典型工程场景 |
+| --- | --- | --- | --- | --- |
+| **TCP + TLS 1.2** | TCP 1 RTT + TLS 2 RTT（共 3 RTT） | 存在（单包丢失阻塞整条流及 HTTP/2 多路复用流） | 绑定四元组（IP+Port），Wi-Fi 切 4G 断连 | 传统兼容型内网与长连接网关 |
+| **TCP + TLS 1.3** | TCP 1 RTT + TLS 1 RTT（支持 0-RTT 恢复） | 仍存在 TCP 层队头阻塞 | 剔除弱加密套件，前向安全（PFS）强制 | 现代 HTTPS / HTTP/2 标准线上配置 |
+| **QUIC (HTTP/3)** | 基于 UDP，加密与传输合并为 1 RTT（可 0-RTT） | **消除多流间队头阻塞**（Stream 独立交付） | 基于 Connection ID，弱网切网不断连 | 移动端弱网、全球边缘分发、音视频信令 |
+
+- **`TIME_WAIT`（2MSL）的两大不可替代作用**：① 确保最后一个 `ACK` 丢失时能响应对端重传的 `FIN`；② 让本次连接的迷途旧报文在网络中自然消亡，防止被相同四元组的新连接误收。
+- **TLS 证书链与 HTTPS 校验要点**：非对称加密仅用于握手阶段身份认证与密钥协商（如 ECDHE），正式业务数据全走对称加密（AES-GCM / ChaCha20）；服务端漏发中间证书（Intermediate CA）在桌面浏览器可能缓存补全，但在移动 App / Node `fetch` 校验下会直接失败。
+
+</AnswerReveal>
+
+## Algorithm {#algorithm}
 
 - 递归、分治与迭代转换（尾递归与显式栈模拟）
 - 经典排序算法（归并、快排、堆排、计数/基数排序等）的时间/空间复杂度与稳定性分析
@@ -45,7 +84,23 @@ title: Foundation
 - 图论经典问题：拓扑排序、最小生成树（Kruskal / Prim）、最短路（Dijkstra、Bellman-Ford、Floyd-Warshall）
 - 字符串匹配算法（Rabin-Karp、KMP、Trie 前缀树）与复杂度理论基础（P / NP / 近似算法）
 
-## Compilers
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 算法 / 数据结构 | 平均时间复杂度 | 最坏时间复杂度 | 额外空间 | 稳定性 / 核心工程取舍 |
+| --- | --- | --- | --- | --- |
+| **快速排序（Quicksort）** | `O(n log n)` | `O(n^2)` | `O(log n)` | 不稳定；缓存局部性极佳（随机 Pivot + 小数组切插入排序） |
+| **归并排序（Mergesort）** | `O(n log n)` | `O(n log n)` | `O(n)` | **稳定**；适合外部磁盘排序与链表排序（Timsort 基础） |
+| **堆排序（Heapsort）** | `O(n log n)` | `O(n log n)` | `O(1)` | 不稳定；适合求动态 Top-K 与优先级队列调度 |
+| **跳表（Skip List）** | 查询/插入 `O(log n)` | `O(n)` | `O(n)` | 范围遍历友好、并发无锁实现比红黑树简单（Redis ZSet 采用） |
+| **并查集（路径压缩+按秩合并）** | 均摊 `O(α(n))` | 接近常数 | `O(n)` | 动态连通性判定、Kruskal 最小生成树必备 |
+| **Dijkstra（二叉堆优化）** | `O((V + E) log V)` | 同左 | `O(V)` | **严禁含负权边**；有负权选 Bellman-Ford / SPFA |
+
+- **平摊分析高频考点**：动态数组（`std::vector` / JS Array）倍增扩容、双栈实现队列均摊操作均为 `O(1)`；但对延迟极敏感的实时系统需警惕单次倍增扩容引起的毛刺，可使用渐进式哈希迁移（如 Redis 渐进 Rehash）。
+- **字符串检索选型**：单模式精确匹配用 KMP（`O(n + m)`）；多前缀词典/自动补全用 Trie；海量固定模式多模匹配选 AC 自动机（敏感词过滤）。
+
+</AnswerReveal>
+
+## Compilers {#compilers}
 
 - 词法分析（正则文法、有限状态自动机 DFA/NFA）
 - 语法分析（LL / LR 分析、上下文无关文法、语法制导翻译）
@@ -53,7 +108,21 @@ title: Foundation
 - 运行时内存布局（堆、栈、静态区）与自动垃圾回收算法（引用计数、标记-清除、分代收集）
 - 目标代码生成与常见编译优化（死代码消除、常量折叠、内联与逃逸分析）
 
-## Distributed Systems & Storage Theory
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 编译 / 运行时阶段 | 核心抽象表示 | 典型算法与策略 | 现代前端 / 全栈工程映射 |
+| --- | --- | --- | --- |
+| **词法与语法前端** | Token 流 -> CST / AST | DFA 扫描 + 递归下降（LL）或 Pratt 解析 | SWC / Oxc / Babel / ESLint / Codemod 源码转换 |
+| **静态分析与 IR** | 控制流图（CFG）/ SSA 形式 | 数据流分析、常量折叠、Dead Code Elimination | TypeScript 类型收窄、React Compiler 自动记忆化、Tree-shaking |
+| **逃逸分析与优化** | 栈分配 vs 堆分配判定 | 若对象未逃出函数作用域则标量替换/栈上分配 | Go / V8 TurboFan 减少堆分配与 GC 压力 |
+| **自动垃圾回收（GC）** | 对象图可达性 | 分代假说（新生代复制 Scavenge + 老生代标记整理） | V8 使用三色标记 + 增量/并发标记缩短 Stop-The-World |
+
+- **引用计数的致命缺陷**：无法独立回收**循环引用**对象，且每次指针赋值需原子增减计数造成吞吐损耗；Python 等语言必须额外配套周期检测器（Cycle Detector）兜底。
+- **V8 隐藏类（Hidden Class / Map）优化直觉**：在 JS 高频路径中，保持对象属性按相同顺序初始化、避免运行时动态 `delete` 属性，可让 JIT 内联缓存（Inline Cache）持续命中而非退化为慢速字典查找。
+
+</AnswerReveal>
+
+## Distributed Systems & Storage Theory {#distributed-storage}
 
 > 本节聚焦底层存储引擎与分布式理论基础；面向业务工程的数据库索引调优、零停机迁移、缓存架构、分布式锁与限流熔断实践，请直接前往 [Backend, API & Data](/guide/backend-data)。
 
@@ -62,3 +131,16 @@ title: Foundation
 - 分布式一致性理论：CAP 与 PACELC 权衡、线性一致性（Linearizability）与最终一致性语义边界
 - 共识算法与逻辑时钟：Raft 领导者选举/日志复制机制，以及 Lamport / Vector Clock 如何确定分布式事件偏序关系
 - 分布式分片与路由：一致性哈希（Consistent Hashing）与虚拟节点如何降低节点扩缩容时的数据迁移开销
+
+<AnswerReveal title="查看本节核心考点、权衡矩阵与避坑速查">
+
+| 存储 / 一致性模型 | 写路径特征 | 读路径特征 | 空间 / 写 / 读放大权衡 | 典型系统代表 |
+| --- | --- | --- | --- | --- |
+| **B+ 树（就地更新）** | 随机页面覆盖写入（配合 WAL 顺序落盘） | `O(log_B N)` 树高稳定（通常 3~4 层） | **读极其稳定**，随机写有页分裂与写放大 | PostgreSQL、MySQL InnoDB |
+| **LSM-Tree（追加写）** | 顺序写入 WAL + 内存 MemTable | 需查 MemTable + 多层 SSTable（依赖 Bloom Filter） | **写吞吐极高**，后台 Compaction 存在写/读放大 | RocksDB、Cassandra、LevelDB |
+| **CAP / PACELC** | 分区时选 CP（拒写保一致）或 AP（可写保可用） | 无分区时（E）选 Latency 还是 Consistency（C） | 线性一致必须跨节点多数派往返，延迟受物理 RTT 约束 | etcd/ZooKeeper（CP）、Dynamo（AP） |
+
+- **Raft 脑裂防线**：任一 Term 最多只能选出一个合法 Leader（需获超过半数节点 `N/2 + 1` 投票）；Leader 提交日志时**只能提交当前任期的日志**（通过顺带提交间接确认旧任期日志），防止已提交日志被覆盖。
+- **一致性哈希为什么需要虚拟节点（Virtual Nodes）**：物理节点数量较少时直接映射圆环极易发生严重数据倾斜（某台机器承载 60% 流量）；引入每节点上百个虚拟节点后，不仅分布均匀，节点上下线时负载也会被均摊转移到多个健康节点而非压垮单一邻接节点。
+
+</AnswerReveal>
