@@ -1,25 +1,25 @@
-name: New Question / Coding Challenge
-description: Propose a new interview topic, coding challenge, or system design case study.
+name: New Question / Coding Lab
+description: Propose a new Full-Stack, AI Systems, or FDE topic, coding lab, or system design case study.
 title: "[Question]: "
 labels: ["enhancement", "content"]
 body:
   - type: markdown
     attributes:
       value: |
-        欢迎提交新的面试题、手写编码题或前端系统设计案例！
+        欢迎提交全栈工程、AI 系统、FDE 驻场交付相关的面试题、可运行实战机试或端到端系统设计案例！
   - type: dropdown
     id: category
     attributes:
-      label: Category / 所属模块
+      label: Category / 所属能力域
       options:
-        - Basic (HTML / CSS / JS 基础)
-        - Advanced (进阶原理与浏览器)
-        - Framework (React / Vue / 运行时)
-        - Engineering (工程化 / 构建 / 性能)
-        - AI Frontend (AI 应用与工程)
-        - Coding (手写代码 / 算法实战)
-        - System Design (前端系统设计)
-        - Architecture / Foundation / Team
+        - Domain 1 · Client & Web (Basic / Advanced / Framework)
+        - Domain 2 · Backend, API & Data
+        - Domain 3 · Engineering, Cloud & Reliability
+        - Domain 4 · AI Systems & Agents
+        - Domain 5 · Forward Deployed Engineering (FDE)
+        - Domain 6 · Coding & Live Debugging Labs
+        - Domain 6 · End-to-End System Design
+        - Domain 6 · CS Foundations / Architecture
     validations:
       required: true
   - type: dropdown
@@ -35,15 +35,15 @@ body:
   - type: textarea
     id: prompt
     attributes:
-      label: Question or Challenge Prompt / 题目描述
-      description: Clear problem statement or interview question.
+      label: Question or Lab Prompt / 题目描述
+      description: Clear problem statement, constraints, or real-world engineering scenario.
     validations:
       required: true
   - type: textarea
     id: key_points
     attributes:
-      label: Key Takeaways & Solution Outline / 核心考察点与参考思路
-      description: What makes a strong answer? Include edge cases or follow-up questions if applicable.
+      label: Key Takeaways & Trade-offs / 核心考察点与权衡思路
+      description: What makes a strong answer? Include edge cases, failure modes, or follow-up questions if applicable.
     validations:
       required: true
   - type: textarea

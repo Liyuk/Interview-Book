@@ -1,25 +1,42 @@
 # Interview Book
 
+简体中文 · [English](./README.en.md)
+
 [![CI](https://github.com/Liyuk/Interview-Book/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/deploy.yml)
+[![Link Check](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml/badge.svg)](https://github.com/Liyuk/Interview-Book/actions/workflows/link-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3eaf7c.svg)](./LICENSE)
-[![VitePress](https://img.shields.io/badge/Built%20with-VitePress%201.6-646cff.svg)](https://vitepress.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6.svg)](https://www.typescriptlang.org/)
+[![VitePress 1.6](https://img.shields.io/badge/VitePress-1.6-646cff.svg)](https://vitepress.dev/)
 
-> 面向全栈工程师、AI 应用工程师与驻场交付工程师（FDE）的知识体系、实战机试、端到端系统设计与交互式学习手册（v2.0）。
+> 面向 **Full-Stack（全栈工程）· AI Systems（AI 系统工程）· Forward Deployed Engineers（FDE 驻场交付）** 的开源技术知识体系、可运行实战机试、端到端系统设计与交互式学习手册。
 
-**[在线阅读（中文站）](https://liyuk.github.io/Interview-Book/)** · **[交互式题库自测](https://liyuk.github.io/Interview-Book/practice/)** · **[Interview Compass](https://liyuk.github.io/interview-compass/)** · **[English README](./README.en.md)** · **[贡献指南](./CONTRIBUTING.md)**
+**[在线文档站](https://liyuk.github.io/Interview-Book/)** · **[交互式题库自测](https://liyuk.github.io/Interview-Book/practice/)** · **[实战机试](https://liyuk.github.io/Interview-Book/coding/)** · **[系统设计](https://liyuk.github.io/Interview-Book/system-design/)** · **[GitHub Discussions](https://github.com/Liyuk/Interview-Book/discussions)** · **[Interview Compass](https://liyuk.github.io/interview-compass/)**
 
 ---
 
-## 为什么做这次 v2.0 与 2026 深度升级
+## 站点预览
 
-`Interview Book` 最初整理于 2018 年，目标是降低零散搜索技术知识与面试资料的筛选成本。在 v2.0 中，我们保留了“重视计算机基础与工程实践”的核心理念，并完成了面向 2026 年前沿工程实践的全面升级：
+[![Interview Book 中文首页](.github/assets/home-zh.png)](https://liyuk.github.io/Interview-Book/)
 
-- **定位升级（Frontend → Full-Stack · AI · FDE）**：清理过时技术债，构建覆盖现代 Web（React 19 Compiler / Node 24）、后端与数据层（Durable Execution / Local-First / PG 统一栈）、云原生工程化、AI Agent 工程（MCP/Skills、Coding Agent Harness、Prompt Caching）以及 Enterprise AI FDE 的 **MECE 六大能力域**。
-- **核心章节内嵌速查卡片（`<AnswerReveal>`）**：每个核心章节的二级专题下均嵌入紧凑高密度的**核心考点与权衡矩阵速查卡片**，包含技术选型对比表与生产避坑清单，在保留“先思考问题”的同时让知识库本身自成一体。
-- **9 个可运行实战机试 + 10 大端到端系统设计**：在原有基础上新增 **混合 RAG 与 Eval 评分器**、**持久化工作流引擎与 Saga 补偿**、**MCP 工具注册表与沙箱权限门禁** 3 个可运行机试，以及 **Coding Agent Harness** 与 **Local-First Sync Engine** 2 套端到端系统设计。
-- **Study Hub 精准章节锚点跳转**：所有核心章节均建立显式 ASCII `{#slug}` 章节锚点，在 Vue 3 + TypeScript 打造的 Study Hub 中支持按分类/难度/掌握状态筛选、**精准跳转对应章节小节**与本地进度 JSON 导入导出。
-- **工程化质量门禁**：引入确定性目录索引生成器、Markdown 内容与链接审计 CLI、Vitest 单元测试以及 GitHub Actions CI/CD 流水线。
+*在线文档站首页：整合 MECE 六大能力域导读、实战机试入口与 Interview Compass 边界说明。*
+
+[![Study Hub 交互式题库自测](.github/assets/study-hub-zh.png)](https://liyuk.github.io/Interview-Book/practice/)
+
+*Study Hub 交互式自测台：支持分类/难度/掌握状态筛选、`#section` 锚点精准直达与本地进度 JSON 导入导出。*
+
+---
+
+## 项目定位与核心特性
+
+`Interview Book` 旨在消除碎片化检索与二手资料噪音，围绕“扎实计算机基础 + 现代全栈、AI 与真实交付视野”构建结构化、可验证的开源工程手册：
+
+- **316 题索引 × MECE 6 域**：以互相独立、完全穷尽（MECE）的六个能力域组织全书，覆盖现代 Web、后端 API 与数据层、云原生工程化、AI 全栈与 Agent、FDE 驻场交付及 CS 基础。
+- **45+ 个章节内嵌 `<AnswerReveal>` 权衡速查卡片**：核心章节的每个二级专题下均配有可折叠高密度速查矩阵与生产避坑清单，先独立思考、再展开对照，让知识库本身自成一体。
+- **9 个可运行 TypeScript 实战机试**：提供严格模式 TypeScript 参考实现与边界测试用例，覆盖混合 RAG 与 Eval 评分器、持久化工作流 Saga、MCP 安全沙箱门禁、幂等 Webhook、Agent 工具循环及 FDE 现场排障。
+- **10 大端到端系统设计**：贯穿 `Client -> API/Auth -> Storage/Queue -> AI/Integration -> Observability` 全链路闭环，包含 Coding Agent Harness 与 Local-First Sync Engine。
+- **Study Hub `#section` 精准直达与本地 JSON 备份**：基于 Vue 3 + TypeScript 的本地优先自测台，进度纯本地存储于浏览器 `localStorage`，支持精确跳转对应章节小节与跨设备 JSON 备份恢复。
+- **严格 TS + 内容/外链审计 + Vitest 质量门禁**：内置确定性目录生成器（`generate:catalog`）、Markdown 与链接审计 CLI（`audit:content` / `audit:links`）、Vitest 契约测试与 GitHub Actions 自动化门禁。
 
 ---
 
@@ -32,13 +49,13 @@
 | **3. 工程化、云与可靠性** | Vite/Monorepo、Node 24 运行时、测试金字塔、RUM/CWV、容器多阶段构建、Edge/Serverless、SLI/SLO 与 OpenTelemetry | [Engineering](docs/guide/engineering.md) · [Architecture](docs/guide/architecture.md) |
 | **4. AI 全栈与 Agent 工程** | 流式 Agentic UI/WebRTC、混合检索 RAG/ACL、MCP/Skills 与 Coding Agent Harness、Prompt Caching 与安全门禁 | [AI Systems & Agents](docs/guide/ai-systems.md) |
 | **5. FDE 驻场交付与集成** | 遗留系统与 BYOK/ZDR 私有化、双层防幻觉与冷启动 Golden Eval、Adapter 防分叉抽象、全链路 Live Debugging | [Forward Deployed Engineering](docs/guide/fde.md) |
-| **6. 实战机试、系统设计与 CS 基础** | 9 个可运行机试、10 大端到端系统设计、OS/网络/算法/编译/存储与分布式理论、专题深挖与团队成长 | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team) |
+| **6. 实战机试、系统设计与 CS 基础** | 9 个可运行机试、10 大端到端系统设计、OS/网络/算法/编译/存储与分布式理论、专题深挖与团队成长 | [Coding](docs/coding/index.md) · [System Design](docs/system-design/index.md) · [Foundation](docs/guide/foundation.md) · [Team](docs/guide/team.md) |
 
 配套导读与交互入口：[Introduce 导读](docs/guide/index.md) · [Entry 入门路线](docs/guide/entry.md) · [Collection 专题深挖](docs/Collection/Events.md) · [Study Hub 在线自测台](docs/practice/index.md)
 
 ---
 
-## 9 大可运行实战机试与 FDE 专题（Coding & FDE Labs）
+## 9 大可运行实战机试（`docs/coding/`）
 
 | 专题 | 聚焦领域 | 入口 |
 | --- | --- | --- |
@@ -56,7 +73,7 @@
 
 ## 10 大端到端系统设计（`docs/system-design/`）
 
-覆盖企业级组件库、十万级虚拟滚动、大文件分片断点续传、CRDT 协同编辑、流式 AI 对话、多租户 Webhook 平台、权限感知 RAG 知识库、FDE 集成网关，以及 2026 新增的 **[Coding Agent Harness](docs/system-design/index.md#coding-agent-harness)** 与 **[Local-First Sync Engine](docs/system-design/index.md#local-first-sync)**（完整索引见 [System Design 专题](docs/system-design/index.md)）。
+覆盖企业级组件库、十万级虚拟滚动、大文件分片断点续传、CRDT 协同编辑、流式 AI 对话、多租户 Webhook 平台、权限感知 RAG 知识库、FDE 集成网关，以及 **[Coding Agent Harness](docs/system-design/index.md#coding-agent-harness)** 与 **[Local-First Sync Engine](docs/system-design/index.md#local-first-sync)**（完整索引与四步答题框架见 [System Design 专题](docs/system-design/index.md)）。
 
 ---
 
@@ -71,11 +88,7 @@
 
 ---
 
-## 工程化特性与本地校验
-
-- **技术栈**：VitePress 1.6 + Vue 3 + TypeScript（严格模式）+ Vitest + GitHub Actions。
-- **确定性目录生成器（`scripts/generate-catalog.ts`）**：自动解析 `docs/guide/*.md`（跳过 `<AnswerReveal>` 折叠卡片内部列表并解析显式 `{#slug}` 锚点）、`docs/coding/`、`docs/system-design/`、`docs/Collection/` 与 `docs/team/`，生成 `docs/.vitepress/data/catalog.json`，并通过 `npm run audit` 校验同步。
-- **内容与链接审计（`scripts/audit-content.ts`）**：自动校验 YAML frontmatter、禁用旧仓库残留、明文 HTTP 链接、未闭合 Markdown 链接、缺失图片以及孤立页面。
+## 快速开始与工程命令
 
 需要 **Node.js >= 22**（推荐与 [`.nvmrc`](./.nvmrc) 一致的 Node 24）：
 
@@ -88,7 +101,7 @@ npm ci
 npm run dev
 ```
 
-常用工程命令：
+常用校验与构建命令：
 
 ```bash
 npm run generate:catalog  # 重新生成 docs/.vitepress/data/catalog.json
@@ -101,9 +114,11 @@ npm run audit:links       # 额外检查外部链接可达性
 
 ---
 
-## 贡献与致谢
+## 社区交流、更新日志与贡献
 
-欢迎通过 [Issues](https://github.com/Liyuk/Interview-Book/issues) 提出建议或提交 Pull Request，提交前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+- **社区交流**：题目讨论、学习心得或路线图建议欢迎前往 [GitHub Discussions](https://github.com/Liyuk/Interview-Book/discussions) 或提交 [Issues](https://github.com/Liyuk/Interview-Book/issues)。
+- **更新日志**：版本演进与详细变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
+- **参与共建**：提交 PR 前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)，并遵守 [行为准则](./CODE_OF_CONDUCT.md) 与 [安全政策](./SECURITY.md)。
 
 感谢所有为本项目做出贡献的作者与维护者：
 [@liyuk](https://github.com/Liyuk) · [@onion](https://github.com/dcy0701) · [@heaven](https://github.com/NE-SmallTown) · [@Tristan](https://github.com/Troland) · [@张庆东](https://github.com/q986171791) · [@moyu](https://github.com/moyuling)
